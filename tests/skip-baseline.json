@@ -12,12 +12,12 @@
     ],
     "bands": {
         "suite": {
-            "expected": 11,
-            "why": "Eleven tests skip on the locked statamic/cms 6.42.0. Seven need a 6.44 feature: the `form_upload` fieldtype or connection `body` (`FormEmailFormUploadAttachTest` x2, `FormEmailConnectionBodyTest` x1) or the Access settings (`FormAccessOverlapTest` x3) or the `form_upload` quiz case (`QuizScorerTest` x1). Four need 6.43.0, which made an emptied Bard document fail `required_if` (`ConfirmationConditionalRulesTest`, two settings in two groups). The four run from 6.43.0 and the seven from 6.44, so the baseline returns to 0 once the lock reaches 6.44. The reusable workflow reads the band `suite`."
+            "expected": 7,
+            "why": "Seven tests skip on the locked statamic/cms 6.43.1 because they need a 6.44 feature: the `form_upload` fieldtype or connection `body` (`FormEmailFormUploadAttachTest` x2, `FormEmailConnectionBodyTest` x1) or the Access settings (`FormAccessOverlapTest` x3) or the `form_upload` quiz case (`QuizScorerTest` x1). They run when the lock moves to 6.44 or later, and the baseline returns to 0 with that move. The four emptied-Bard cases in `ConfirmationConditionalRulesTest` need 6.43.0 and run on this lock. The reusable workflow reads the band `suite`."
         },
         "parallel": {
-            "expected": 11,
-            "why": "The same eleven tests as the `suite` band skip on the locked statamic/cms 6.42.0: seven that need 6.44 and four that need 6.43.0."
+            "expected": 7,
+            "why": "The same seven 6.44-only tests as the `suite` band skip on the locked statamic/cms 6.43.1."
         }
     }
 }
