@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Composer\InstalledVersions;
+use Illuminate\Validation\Validator;
 use UAMSWeb\Aether\Forms\Settings\CpForms\ConfirmationSettingsFieldBuilder;
 use UAMSWeb\Aether\Forms\Settings\Tests\Support\ConfirmationSettingsValidation as Confirmation;
 
@@ -84,6 +86,60 @@ it('rejects a redirect delay without its time or message and accepts it once bot
 
     expect($supplied->passes())->toBeTrue();
 })->with('confirmation paths');
+
+/**
+ * Whether the installed `statamic/cms` predates 6.43.0, where an emptied Bard document passes `required_if`.
+ *
+ * Release 6.43.0 made Bard's validation pre-processing treat the document an emptied editor submits as empty
+ * (statamic/cms#15935). Below it the same save is accepted, so the cases that pin the rejection skip there.
+ */
+function confirmationBardAcceptsEmptiedDocument(): bool
+{
+    return version_compare((string) InstalledVersions::getVersion('statamic/cms'), '6.43.0', '<');
+}
+
+/**
+ * Validate one confirmation save that holds a Bard document in the named setting.
+ *
+ * @param  array<string, mixed>  $settings  The other settings the save carries.
+ * @param  list<array<string, mixed>>  $document  The Bard document submitted for the setting.
+ */
+function confirmationSaveWithBard(string $path, string $handle, array $settings, array $document): Validator
+{
+    return Confirmation::validate($path, [...$settings, $handle => $document]);
+}
+
+dataset('emptied Bard settings', [
+    'message' => [
+        'confirmation_message',
+        ['confirmation_type' => 'message'],
+    ],
+    'redirect message' => [
+        'confirmation_redirect_message',
+        [
+            'confirmation_type' => 'redirect',
+            'confirmation_redirect_url' => 'https://example.com/thanks',
+            'confirmation_redirect_delay_query' => true,
+            'confirmation_redirect_delay_time' => 5,
+        ],
+    ],
+]);
+
+it('rejects a Bard setting whose editor was emptied and accepts it once text is supplied', function (string $path, string $handle, mixed $settings): void {
+    $settings = mustBeStringKeyed($settings, 'the settings that accompany the Bard setting');
+
+    // Check the document an emptied editor submits is rejected, by the setting's full path
+    $emptied = confirmationSaveWithBard($path, $handle, $settings, [['type' => 'paragraph']]);
+
+    expect($emptied->passes())->toBeFalse()
+        ->and(array_keys($emptied->errors()->toArray()))->toBe([$path.'.'.$handle]);
+
+    // Check the same save passes once the setting holds text
+    $supplied = confirmationSaveWithBard($path, $handle, $settings, confirmationBardText('Thanks for writing'));
+
+    expect($supplied->passes())->toBeTrue();
+})->with('confirmation paths')->with('emptied Bard settings')
+    ->skip(confirmationBardAcceptsEmptiedDocument(), 'An emptied Bard document passes required_if below statamic/cms 6.43.0');
 
 it('drops the settings a confirmation type does not use', function (string $path): void {
     $validator = Confirmation::validate($path, [
