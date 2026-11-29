@@ -1,5 +1,5 @@
 {
-    "_hash": "8f0ded41f6375fa4df46cf0600b8fd2a0932cf73db2759110cd07f553b73de2e",
+    "_hash": "8b81d537becf6aa4c88f8834b4bc92433a6d53f498e4284d68aeb98d77ca08a8",
     "patches": {
         "pestphp/pest-plugin-mutate": [
             {
@@ -137,6 +137,16 @@
                 "description": "Run a mutant child again when it times out once, and score a timeout only when the second attempt times out too, so a transient slowdown of the machine cannot keep --min=100 out of reach (temporary; see UAMS-Web/patches-pest-plugin-mutate#30)",
                 "url": "vendor/uams-web/patches-pest-plugin-mutate/patches/pest-plugin-mutate-mutant-timeout-retry.patch",
                 "sha256": "2516b97553a04990fbdfd51a2651b7dc24e372f885d9ebd2f247742f2fa94f19",
+                "depth": 1,
+                "extra": {
+                    "provenance": "patches-file:patches.json"
+                }
+            },
+            {
+                "package": "pestphp/pest-plugin-mutate",
+                "description": "Report a file that exists but cannot be read as present, as the plain file:// handler does, so the mutation stream wrapper does not hide it from an existence check (temporary)",
+                "url": "vendor/uams-web/patches-pest-plugin-mutate/patches/pest-plugin-mutate-url-stat-unreadable.patch",
+                "sha256": "c1b7d142cfe2f37d78e898021e22bb60d499ab825fd15be09c968c1b0866186a",
                 "depth": 1,
                 "extra": {
                     "provenance": "patches-file:patches.json"
