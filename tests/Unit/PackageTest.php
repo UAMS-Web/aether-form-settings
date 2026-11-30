@@ -27,7 +27,7 @@ it('lists its service provider in composer.json so the host discovers it', funct
  * The PSR-4 prefix in `composer.json` is the add-on's public namespace, so a
  * rename that updates the files but not the autoload map must fail here.
  */
-it('maps the Aether namespace to src and autoloads the provider from it', function (): void {
+it('maps the Aether namespace to src and loads the provider from it', function (): void {
     // Read and decode the manifest
     $contents = file_get_contents(__DIR__.'/../../composer.json');
     expect($contents)->toBeString();
