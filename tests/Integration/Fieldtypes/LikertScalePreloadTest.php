@@ -144,7 +144,7 @@ it('normalizes row labels identically via the shared static normalizer', functio
     expect(LikertScale::normalizeRowLabels('not-an-array'))->toBe([]);
 });
 
-it('falls back to five points, ascending and unreversed, not inline, when the config is unset or not numeric', function (array $config): void {
+it('falls back to five points, ascending and not reversed, not inline, when the config is unset or not numeric', function (array $config): void {
     $preload = likertPreload(array_merge(['scale_type' => 'agreement'], $config));
 
     // An unset toggle reads as the toggle's own default, which is off

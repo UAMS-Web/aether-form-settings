@@ -50,7 +50,7 @@ beforeEach(function () use (&$formEmailFromNameDir): void {
     // Give the form a blueprint so {{ name }} augments to the submitted value.
     // Resolve the singleton repository directly: the Blueprint facade's @method
     // annotation references an unimported `Closure`, which static analysis
-    // misresolves to the facade namespace; the repository's typed signature does
+    // resolves wrongly to the facade namespace; the repository's typed signature does
     // not. The facade forwards to this same singleton, so behavior is identical.
     app(BlueprintRepository::class)->setFallback('forms.'.FORM_EMAIL_FROM_NAME_HANDLE, fn () => Blueprint::makeFromFields([
         'name' => ['type' => 'text', 'display' => 'Name'],
