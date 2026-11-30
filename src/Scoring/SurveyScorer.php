@@ -225,7 +225,7 @@ final class SurveyScorer
      * of truth for the row-key contract, so the keys this scorer looks up are
      * exactly the ones the front-end template writes as `name="{handle}[label]"`
      * (brackets stripped, trimmed, blanks dropped, de-duplicated). If the two
-     * derived the labels independently they could disagree and silently misscore.
+     * derived the labels independently they could disagree and silently score wrongly.
      *
      * @param  array<array-key, mixed>  $config  The field's config.
      * @return list<string>

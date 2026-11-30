@@ -411,7 +411,7 @@ final class ConditionalLogicEvaluator
      * Each candidate is matched as a literal substring (via {@see self::contains()}), never as a
      * regular expression, so characters like `.`, `(` or `+` in a configured value are not read as
      * a pattern. Statamic's client side matches literally too, since 6.35.0 (#15531); a
-     * regex-metacharacter test pins it here.
+     * regex special-character test pins it here.
      */
     private function containsAny(mixed $lhs, string $value): bool
     {

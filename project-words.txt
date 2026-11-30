@@ -10,22 +10,76 @@
 # `phpcs` and `phpversion` are the tool and the PHP function the same ci-reusable.yml names (the phpcs job and
 # its inputs, the coverage steps), and `strtolower` is the PHP function inside the Pest mutator name
 # `UnwrapStrtolower` that the pcov-setup skill quotes (UAMS-Web/uams-claude-skills#839).
+# Added for the spell check (UAMS-Web/aether-form-settings#143). Each is a name the prose cannot reword, in the
+# first category of american-english-prose, or an acronym: Statamic and PHP identifiers and interfaces
+# (`fieldtype`, `customizer`, `renderable`, `arrayable`, `invokable`, `conditionable`, `defaultable`,
+# `validatable`, `suggestable`, `stache`, `isnt` as the condition operator, `encapsed`, `nullsafe` and
+# `vararg` as PHP-Parser names, `uniqid`), the Bard button handles (`aligncenter`, `alignleft`, `alignright`,
+# `horizontalrule`, `orderedlist`, `removeformat`, `unorderedlist`), vendor and package names (`symfony`,
+# `paratest`, `pestphp`, `testbench`, `shivammathur`, `cweagans`, `mitydigital`, `sitemapamic`, `vitest`,
+# `gravityformsquiz`, `gravityformssurvey`, `uamsweb`, `uamswp`), the survey scale `likert` and the Likert
+# fieldtype's own handle `passfail`, `referer` as the HTTP header's official spelling, `ssti` for server-side
+# template injection, `lede`, the house term in the synced issue templates, `automagic`, the name of Statamic's `forms/automagic-email` view, `doesnt` inside Laravel's `assertSessionDoesntHaveErrors`, and `narrowings` inside this repository's `scanForAssertNarrowings` function.
+aligncenter
+alignleft
+alignright
 ampcode
+arrayable
+automagic
 cntrl
+conditionable
+customizer
+cweagans
+defaultable
+doesnt
+encapsed
+fieldtype
+fieldtypes
 frontmatter
+gravityformsquiz
+gravityformssurvey
+horizontalrule
+invokable
+isnt
 Larastan
 laravel
+lede
+likert
 Livewire
+mitydigital
 multisite
+narrowings
+nullsafe
+orderedlist
 Packagist
+paratest
+passfail
 PCOV
+pestphp
 phpcs
 phpstan
 phpunit
 phpversion
+referer
+removeformat
+renderable
+shivammathur
+sitemapamic
 sprintf
+ssti
+stache
 Statamic
 strtolower
+suggestable
+symfony
+testbench
 UAMS
+uamsweb
+uamswp
+uniqid
+unorderedlist
+validatable
+vararg
+vitest
 wcag
 worktrees

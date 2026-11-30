@@ -22,7 +22,7 @@ class QuizAnswerValidation implements DataAwareRule, ValidationRule
     // @pest-mutate-ignore: TrueToFalse
     /**
      * Fire on a missing or empty-string grid, so it still fails the rule's
-     * checks rather than passing unvalidated.
+     * checks rather than passing without validation.
      *
      * Without this, Laravel skips a non-implicit rule when the attribute is
      * missing or an empty string; a present empty array is validated either way.
