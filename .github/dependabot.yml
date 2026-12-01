@@ -25,6 +25,11 @@ updates:
     target-branch: main
     schedule:
       interval: weekly
+    # The add-on stays on statamic/cms 6.43 until the 6.44 move is decided: core 6.44 removes the
+    # email grid the add-on's notification fields live in (UAMS-Web/aether-form-settings#123).
+    ignore:
+      - dependency-name: "statamic/cms"
+        versions: [">=6.44.0"]
     groups:
       composer-minor-and-patch:
         update-types:
