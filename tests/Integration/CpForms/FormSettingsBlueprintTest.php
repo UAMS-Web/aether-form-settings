@@ -11,6 +11,7 @@ use Statamic\Fields\Blueprint;
 use Statamic\Fields\Fields;
 use Statamic\Forms\Connectors\ConnectionLogic;
 use Statamic\Forms\Form;
+use UAMSWeb\Aether\Forms\Settings\CpForms\EmailGridBlueprintCustomizer;
 use UAMSWeb\Aether\Forms\Settings\CpForms\FormConfigurationBlueprintCustomizer;
 use UAMSWeb\Aether\Forms\Settings\Http\Controllers\FormsController;
 
@@ -133,6 +134,51 @@ it('injects the five settings sections after the sections core emits', function 
         ['quiz_grading', 'quiz_pass_percent', 'quiz_grades'],
     ]);
 })->skip(class_exists(ConnectionLogic::class), 'core 6.44 emits different sections and no email grid; the add-on rows return with UAMS-Web/aether-form-settings#123');
+
+it('injects the add-on sections after the sections core 6.44 emits and holds no email grid', function (): void {
+    // Read the field handles of each section in the tab the blueprint renders
+    /** @var list<array{fields: list<array{handle: string}>}> $sections */
+    $sections = data_get(formSettingsBlueprint()->contents(), 'tabs.main.sections', []);
+    $handlesBySection = array_map(
+        static fn (array $section): array => array_column($section['fields'], 'handle'),
+        $sections
+    );
+
+    // Core's five sections keep their own fields, access settings included
+    expect(array_slice($handlesBySection, 0, 5))->toBe([
+        ['title'],
+        ['heading', 'description'],
+        ['honeypot', 'honeypot_behavior'],
+        ['store'],
+        ['close_date', 'submission_limit', 'submission_limit_period', 'closed_message', 'require_login', 'require_login_message'],
+    ]);
+
+    // The add-on sections follow core's, in order, and nothing follows them
+    expect(array_slice($handlesBySection, 5))->toBe([
+        ['submit'],
+        ['section_confirmation_default', 'confirmation_settings_default', 'section_confirmation_additional', 'confirmation_additional'],
+        ['limit_entries', 'limit_entries_count', 'limit_entries_period', 'limit_entries_message', 'schedule_form_query', 'schedule_form', 'schedule_pending_message', 'schedule_expired_message', 'require_login_query'],
+        ['quiz_grading', 'quiz_pass_percent', 'quiz_grades'],
+    ]);
+
+    // Notifications moved to the connections screen, so no section holds the email grid
+    expect(array_merge(...$handlesBySection))->not->toContain('email');
+})->skip(! class_exists(ConnectionLogic::class), 'core 6.44 emits different sections and no email grid; this pins the 6.44 shape (UAMS-Web/aether-form-settings#154)');
+
+it('leaves the contents of a blueprint without an email grid unchanged', function (): void {
+    /** @var array<string, mixed> $contents */
+    $contents = formSettingsBlueprint()->contents();
+
+    // The grid customizer finds nothing to augment and reports that
+    $customized = $contents;
+    $augmented = app(EmailGridBlueprintCustomizer::class)->customizeEmailGrid(
+        $customized,
+        mustBe(Form::class, FormFacade::make('form_settings_blueprint_probe'), 'form')
+    );
+
+    expect($augmented)->toBeFalse()
+        ->and($customized)->toBe($contents);
+})->skip(! class_exists(ConnectionLogic::class), 'core 6.44 emits no email grid; this pins that the customizer leaves such contents alone (UAMS-Web/aether-form-settings#154)');
 
 it('declares require_login_message once, owned by core when core defines it', function (): void {
     /** @var list<array{fields: list<array{handle: string, field: array<string, mixed>}>}> $sections */
