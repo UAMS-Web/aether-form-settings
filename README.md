@@ -1,4 +1,4 @@
-# Form Settings
+# Aether Form Settings
 
 A Statamic add-on that extends the Control Panel's form settings screen and what a form does after a submission: notification emails with recipient routing and conditions, a confirmation message or redirect, restrictions on who can submit and when, and quiz and survey scoring.
 
