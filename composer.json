@@ -38,7 +38,7 @@
     },
     "extra": {
         "statamic": {
-            "name": "Form Settings",
+            "name": "Aether Form Settings",
             "description": "Notification routing and conditions, confirmations, submission restrictions, and quiz and survey scoring for Statamic forms."
         },
         "laravel": {
