@@ -1,6 +1,6 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
-Form Settings is a Statamic add-on that extends the Control Panel's form settings screen and what a form does after a submission: notification emails with recipient routing and conditions, a confirmation message or redirect, restrictions on who can submit and when, quiz and survey scoring, and saved submission data. This wiki holds the walkthrough, the task guides, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/aether-form-settings#readme) keeps the overview, the requirements and installation.
+Aether Form Settings is a Statamic add-on that extends the Control Panel's form settings screen and what a form does after a submission: notification emails with recipient routing and conditions, a confirmation message or redirect, restrictions on who can submit and when, quiz and survey scoring, and saved submission data. This wiki holds the walkthrough, the task guides, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/aether-form-settings#readme) keeps the overview, the requirements and installation.
 
 ## Getting started
 

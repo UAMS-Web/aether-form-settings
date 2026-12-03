@@ -1,4 +1,4 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
 The `form_restriction` tag reports whether a form is open, so a page can show a closed message instead of the form. A submission is refused on the same rules, in the order below, and the first one a form violates decides the state.
 

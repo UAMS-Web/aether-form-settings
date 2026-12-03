@@ -1,4 +1,4 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
 By the end of this page one form will show a custom confirmation message after a submission and will stop accepting entries after a set number.
 

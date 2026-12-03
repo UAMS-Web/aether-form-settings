@@ -1,4 +1,4 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
 The `quiz` and `survey` tags show a scored submission. They read the submission from the confirmation message or the notification email they run in, and they render nothing outside a submission or for a form without quiz or Likert scale fields.
 
