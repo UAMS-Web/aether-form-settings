@@ -1,4 +1,4 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
 The **Conditional Logic** field appears on each notification and each additional confirmation. It decides whether that notification is sent or that confirmation is chosen, from what the visitor submitted.
 

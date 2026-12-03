@@ -1,4 +1,4 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
 A notification's message and subject and a confirmation message are Antlers templates, and the form's submission is in scope. The email **Message** field lists the tags below in its own instructions.
 

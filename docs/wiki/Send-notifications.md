@@ -1,4 +1,4 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
 Each notification email on a form can be switched off, sent only when conditions pass, and sent to recipients chosen from the submission. These are the columns the add-on adds to Statamic's own **Emails** setting on the form settings screen.
 

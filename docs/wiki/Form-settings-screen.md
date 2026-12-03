@@ -1,4 +1,4 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
 With the `control_panel` switch on (see [Configuration](Configuration.md)), the form settings screen in the Control Panel gains five sections beside Statamic's own. This page lists each one and every field in it. A setting is stored with the form, in its YAML file, under the handle shown.
 
