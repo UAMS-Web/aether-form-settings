@@ -1,4 +1,4 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
 By the end of this page a form will hold quiz questions, grade each submission, and show the visitor their result in the confirmation message or a notification.
 

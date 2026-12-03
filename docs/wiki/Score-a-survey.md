@@ -1,4 +1,4 @@
-Written against v0.5.3.
+Written against v0.6.0.
 
 By the end of this page a form will hold Likert scale questions and show the visitor their answers and a total score.
 
