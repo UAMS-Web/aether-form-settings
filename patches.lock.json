@@ -1,5 +1,5 @@
 {
-    "_hash": "4ca21dd021c77b02e01c0d14ab3ea6c508b169bfead2af869a2345cd869cb44e",
+    "_hash": "c0234ac664ff992204a3ffb36aa330bd125ffeed0a17c3e389103499b91d56bc",
     "patches": {
         "pestphp/pest-plugin-mutate": [
             {
@@ -147,18 +147,6 @@
                 "description": "Report a file that exists but cannot be read as present, as the plain file:// handler does, so the mutation stream wrapper does not hide it from an existence check (temporary)",
                 "url": "vendor/uams-web/patches-pest-plugin-mutate/patches/pest-plugin-mutate-url-stat-unreadable.patch",
                 "sha256": "c1b7d142cfe2f37d78e898021e22bb60d499ab825fd15be09c968c1b0866186a",
-                "depth": 1,
-                "extra": {
-                    "provenance": "patches-file:patches.json"
-                }
-            }
-        ],
-        "orchestra/testbench-core": [
-            {
-                "package": "orchestra/testbench-core",
-                "description": "Give each parallel test worker its own service manifest (temporary; see UAMS-Web/patches-orchestra-testbench-core#1)",
-                "url": "vendor/uams-web/patches-orchestra-testbench-core/patches/testbench-parallel-services-manifest.patch",
-                "sha256": "8ebdb49bf31fa48b5a9e0b815d2133ab5d7a8155f1b22df340cf8207cef9c6f1",
                 "depth": 1,
                 "extra": {
                     "provenance": "patches-file:patches.json"
