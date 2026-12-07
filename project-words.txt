@@ -33,12 +33,17 @@ cweagans
 defaultable
 doesnt
 encapsed
+esac
 fieldtype
 fieldtypes
 frontmatter
 gravityformsquiz
 gravityformssurvey
+gsub
 horizontalrule
+inrun
+inscore
+intests
 invokable
 isnt
 Larastan
@@ -54,7 +59,9 @@ orderedlist
 Packagist
 paratest
 passfail
+PATHEXT
 PCOV
+perfile
 pestphp
 phpcs
 phpstan
