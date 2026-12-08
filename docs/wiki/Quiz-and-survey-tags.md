@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 The `quiz` and `survey` tags show a scored submission. They read the submission from the confirmation message or the notification email they run in, and they render nothing outside a submission or for a form without quiz or Likert scale fields.
 
 The tags are available while `quiz_scoring` is on. While `quiz_tags_in_user_content` is also on, the add-on adds them to Statamic's `antlers.allowedContentTags` so they resolve in a message (see [Configuration](Configuration.md)).

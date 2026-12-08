@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 The add-on has three extension points, each an interface in the `UAMSWeb\Aether\Forms\Settings\Contracts` namespace that a host or another package binds in a service provider.
 
 ## Submission context

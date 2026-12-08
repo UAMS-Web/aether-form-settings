@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 A form should answer a successful submission with a message or a redirect of your choosing, and a different one for some visitors.
 
 With the `confirmations` switch off (see [Configuration](Configuration.md)), none of this applies and Statamic's own response returns.

@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 By the end of this page every submission of a form will be saved with the page, site and visitor details it was made from, and a queued notification will know the submitter's request.
 
 ## Steps
