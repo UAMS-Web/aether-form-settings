@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 By the end of this page a form will hold quiz questions, grade each submission, and show the visitor their result in the confirmation message or a notification.
 
 Quiz scoring is on unless `quiz_scoring` is off (see [Configuration](Configuration.md)). Off, the Quiz Settings section and the quiz tags go away, and the quiz fieldtype still renders on public forms.
