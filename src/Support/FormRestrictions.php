@@ -158,9 +158,15 @@ final class FormRestrictions
      */
     private function intValue(mixed $value): int
     {
-        // The caller enforces only `$limit > 0`, so any value at or below zero means no limit and lowering either zero changes nothing.
+        // The caller enforces only `$limit > 0`, so any value at or below zero means no limit and lowering this zero changes nothing.
         // @pest-mutate-ignore: DecrementInteger
-        return is_numeric($value) ? max(0, (int) $value) : 0;
+        if (! is_numeric($value)) {
+            return 0;
+        }
+
+        // The same holds for the floor: a negative limit is no limit, exactly as zero is.
+        // @pest-mutate-ignore: DecrementInteger
+        return max(0, (int) $value);
     }
 
     /**

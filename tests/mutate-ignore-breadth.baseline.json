@@ -1,0 +1,70 @@
+{
+    "findings": [
+        {
+            "path": "src/Fieldtypes/FormConditionalLogic.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=2"
+        },
+        {
+            "path": "src/Fieldtypes/FormEmailFieldSelect.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=2"
+        },
+        {
+            "path": "src/Fieldtypes/FormEmailRouting.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=2"
+        },
+        {
+            "path": "src/ServiceProvider.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=4"
+        },
+        {
+            "path": "src/Support/ConditionalLogicEvaluator.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=24"
+        },
+        {
+            "path": "src/Support/ConditionalLogicEvaluator.php",
+            "marker": "// @pest-mutate-ignore: FalseToTrue",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "FalseToTrue=8"
+        },
+        {
+            "path": "src/Support/ConditionalLogicEvaluator.php",
+            "marker": "// @pest-mutate-ignore: TrueToFalse",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "TrueToFalse=8"
+        },
+        {
+            "path": "src/Support/ConditionalLogicEvaluator.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=17"
+        },
+        {
+            "path": "src/Support/ConditionalLogicEvaluator.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=8"
+        },
+        {
+            "path": "src/Support/ReplicatorEmailRows.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=4"
+        },
+        {
+            "path": "src/Support/ReplicatorEmailRows.php",
+            "marker": "// @pest-mutate-ignore: RemoveArrayItem",
+            "finding": "removes MORE than one mutant of a named mutator",
+            "detail": "RemoveArrayItem=4"
+        }
+    ]
+}

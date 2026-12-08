@@ -439,11 +439,11 @@ final class ConditionalLogicEvaluator
             return \array_any($lhs, static fn ($item): bool => \is_scalar($item) && \in_array((string) $item, $options, true));
         }
 
-        // A multi-line match has no line of its own for the coverage driver, so the `true` arm can never be covered.
-        // The `true` to 'true' reading is asserted by the includes_any cases in ConditionalLogicEvaluatorTest.
-        // @pest-mutate-ignore: TrueToFalse
         $needle = match (true) {
             $lhs === null, $lhs === false, $lhs === 0, $lhs === 0.0 => '',
+            // A multi-line match has no line of its own for the coverage driver, so the `true` arm can never be covered.
+            // The `true` to 'true' reading is asserted by the includes_any cases in ConditionalLogicEvaluatorTest.
+            // @pest-mutate-ignore: TrueToFalse
             $lhs === true => 'true',
             \is_scalar($lhs) => (string) $lhs,
             default => null,
