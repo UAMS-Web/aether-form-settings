@@ -163,6 +163,22 @@ jobs:
       # Dependency-free, so it needs PHP and nothing else.
       - run: composer test:parallel-safe
 
+  # Measures, with the installed mutation plugin, how many mutants each `@pest-mutate-ignore`
+  # annotation removes, and fails on one that removes more than one mutant of a mutator it names,
+  # or none. The chain's `mutate-ignore` job reads only the marker text, which cannot see breadth.
+  # Findings that cannot be narrowed are recorded in `tests/mutate-ignore-breadth.baseline.json`,
+  # which the script reads by default and which may only shrink: an entry that no longer occurs
+  # fails the run too. No `composer` script wraps it, so `composer ci` stays fast; the
+  # `pre-push-check` rule says when to run it locally.
+  mutate-ignore-breadth:
+    name: Mutation annotations (one mutant each)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: php .claude/skills/pest-testing/scripts/check-mutate-ignore-breadth.php
+
   # The add-on promises `statamic/cms` at its `composer.json` constraint and PHP ^8.4, and every
   # job above runs one combination. These legs run the dependency-sensitive checks (Larastan and
   # Pest) against the others:
@@ -208,7 +224,7 @@ jobs:
   # when a needed job failed, so it reports a failure rather than staying pending.
   ci:
     name: CI
-    needs: [checks, decision-log, scripts, spell, built-assets, parallel-safe, compatibility]
+    needs: [checks, decision-log, scripts, spell, built-assets, parallel-safe, mutate-ignore-breadth, compatibility]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

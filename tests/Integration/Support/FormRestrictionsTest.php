@@ -241,6 +241,8 @@ it('treats a limit of zero, a negative limit or a non-numeric limit as no limit'
     'the string zero' => ['0'],
     'negative' => [-5],
     'not a number' => ['abc'],
+    // `(int) '1abc'` is 1, so a limit read by casting alone would block this form's one submission.
+    'a number followed by text' => ['1abc'],
 ]);
 
 it('reads a numeric string limit as its integer', function (): void {
