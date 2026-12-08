@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 One entry per symptom, as you meet it: the behavior, its cause, and the fix.
 
 - [The form_restriction tag says every form is open](#the-form_restriction-tag-says-every-form-is-open)

@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 The add-on registers two fieldtypes that editors add to a form's blueprint, and four that only its own settings screen uses. The two below stay registered whatever the switches say, so a stored form that uses them keeps rendering.
 
 ## Quiz Question (`quiz`)

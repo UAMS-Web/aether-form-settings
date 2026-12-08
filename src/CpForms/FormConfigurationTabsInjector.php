@@ -572,14 +572,14 @@ final readonly class FormConfigurationTabsInjector
         /** @var array{tabs: array<string, array{sections: list<mixed>}>} $contents */
         $sections = $contents['tabs'][$nameLocation['tab']]['sections'];
 
-        // Convert the keyed section definition into core's positional shape. array_splice() renumbers
-        // the inserted sections, so the name keys array_map() would keep are dropped either way.
-        // @pest-mutate-ignore: UnwrapArrayValues
+        // Convert the keyed section definition into core's positional shape
         $converted = array_map(
             static fn (array $definition): array => [
                 'display' => $definition['display'],
                 'fields' => array_values($definition['fields']),
             ],
+            // array_splice() renumbers the inserted sections, so the name keys array_map() would keep are dropped either way.
+            // @pest-mutate-ignore: UnwrapArrayValues
             array_values($section)
         );
 

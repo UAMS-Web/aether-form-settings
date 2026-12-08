@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 By the end of this page a form will hold Likert scale questions and show the visitor their answers and a total score.
 
 Survey scoring is on unless `quiz_scoring` is off (see [Configuration](Configuration.md)). Off, the survey tags render nothing, and the Likert scale fieldtype still renders on public forms.

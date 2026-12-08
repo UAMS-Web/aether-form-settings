@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 One of the add-on's features should stop, without removing the add-on and without losing what editors already saved.
 
 ## Steps

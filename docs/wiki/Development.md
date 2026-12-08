@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 The add-on is developed in [UAMS-Web/aether-form-settings](https://github.com/UAMS-Web/aether-form-settings). The gate is `composer ci`, which runs the same checks as the repository's pull-request workflow.
 
 - [Development loop against a host](https://github.com/UAMS-Web/aether-form-settings/blob/main/docs/DEVELOPMENT.md): run the add-on in a real Statamic install through a path repository.

@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 The add-on has five feature switches, all in `features` of `config/aether-form-settings.php`. Each defaults to `true` except `submission_data`, so installing the add-on changes nothing until a form is configured. Publish the file with `php artisan vendor:publish --tag=aether-form-settings-config`.
 
 | Key | Environment variable | Default | Effect when `false` |

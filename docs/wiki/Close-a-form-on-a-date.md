@@ -1,5 +1,3 @@
-Written against v0.6.0.
-
 A form should accept submissions only between two dates, and the page should show a message outside that window instead of the form.
 
 ## Steps
