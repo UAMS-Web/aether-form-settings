@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+// cspell:ignore subcp
+
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use Illuminate\Routing\Router;
