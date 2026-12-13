@@ -35,6 +35,10 @@ Addresses taken from the submission (a form field or routing) are kept only when
 
 For each notification, in order: an inactive one is skipped, then **Conditional Logic** is evaluated and a failing one is skipped, then recipients are resolved and one with no TO recipient is skipped. Notifications are decided independently, so one skipped notification never stops another.
 
+## Attached files
+
+A notification attaches uploaded files only when its own **Attachments** setting is on, and then only from the upload fields flagged to attach. The flag belongs to the field, so it applies to every notification of the form. In the form's blueprint, open an **Assets** field (or a **Form Upload** field, on a Statamic release that has one) and turn on **Attach to Email** (`attach_to_email`). A field without it is left out of every notification, and a **Files** field is attached as Statamic attaches it. A field the form imports from a fieldset cannot be flagged from the form's blueprint, and a field nested in a **Group** is never attached. With the `notifications` switch off, or a notification job of the host's own in `statamic.forms.send_email_job`, the toggle is not shown, and Statamic's own email attaches every upload field when **Attachments** is on.
+
 ## Queued notifications
 
 A notification sent from a queue worker cannot see the visitor's request. With the `submission_data` switch on, the add-on captures the visitor's IP address, referrer, query parameters and site when the form is submitted and hands them back while the email renders, so `{{ ip }}` and `{{ referrer }}` stay correct on a worker. With the switch off nothing is captured and those tags render the worker's own state. A warning is logged when a notification is queued without a captured context. See [Save submission data](Save-submission-data.md).
