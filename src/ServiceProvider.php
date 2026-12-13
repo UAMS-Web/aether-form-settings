@@ -18,6 +18,7 @@ use UAMSWeb\Aether\Forms\Settings\Contracts\SubmissionContext;
 use UAMSWeb\Aether\Forms\Settings\Contracts\SubmissionSite;
 use UAMSWeb\Aether\Forms\Settings\Http\Controllers\FormsController;
 use UAMSWeb\Aether\Forms\Settings\Http\Middleware\ApplyFormConfirmation;
+use UAMSWeb\Aether\Forms\Settings\Http\Middleware\DeclareAttachToEmailSetting;
 use UAMSWeb\Aether\Forms\Settings\Jobs\SendFormNotification;
 use UAMSWeb\Aether\Forms\Settings\Listeners\AppendSubmissionMetadata;
 use UAMSWeb\Aether\Forms\Settings\Listeners\CaptureFormRequestContext;
@@ -132,6 +133,11 @@ class ServiceProvider extends AddonServiceProvider
             }
 
             $this->addStatamicViewsAfterHostOverrides(__DIR__.'/../resources/views');
+
+            // Offer the per-field attach setting in a form blueprint's field settings, while the add-on's job sends the email that reads it
+            if (config('statamic.forms.send_email_job') === SendFormNotification::class) {
+                $this->app->make(Router::class)->pushMiddlewareToGroup('statamic.cp.authenticated', DeclareAttachToEmailSetting::class);
+            }
         }
 
         // Answer a submission with its confirmation message or redirect

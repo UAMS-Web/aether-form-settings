@@ -139,3 +139,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Migrating `limit_entries*` to `submission_limit` and `schedule_form` to `close_date`: core has no start date or `year` period, and core counts finalized submissions where the add-on counts all stored ones, so a mechanical migration would change what a stored limit means. Renaming the add-on's message handle: it would orphan every stored message and leave two messages for one situation.
 
 **Companion.** `UAMS-Web/aether-form-settings#118`.
+
+## 2026-12-13: The add-on declares the `attach_to_email` setting it reads (#199)
+
+**Decision.** The notification email keeps leaving out an `assets` or `form_upload` field whose config does not set `attach_to_email`, and the add-on now declares that setting itself: an **Attach to Email** toggle in the field's settings, shown only while a form blueprint's field is edited and only with the `notifications` switch on. A middleware on the Control Panel adds the toggle to the class each handle resolves to for the length of the field editor's request, and removes it again. It is registered only while the add-on's own job sends notifications. Two limits are accepted: a field a form imports from a fieldset cannot be flagged from the form's blueprint, and an `assets` field nested in a Group is offered the toggle though only top-level fields are attached.
+
+**Why.** `UAMS-Web/aether-fieldtypes#229` removed the toggle from that package's `Assets` fieldtype, so a new field could no longer be flagged and every new upload field was left out of the email. The add-on that reads the setting is the one that should declare it.
+
+**Rejected.** Dropping the filter: uploads that are not sent today would start being emailed. Restoring the toggle in `aether-fieldtypes`: it would show on sites where nothing reads it. Declaring it for good at boot with `appendConfigField()`: it would show in collection and every other blueprint too, and it would miss a subclass that another add-on registers for `assets`.
+
+**Companion.** `UAMS-Web/aether-fieldtypes#229`; `UAMS-Web/aether-wordpress-importer#769` writes the key.

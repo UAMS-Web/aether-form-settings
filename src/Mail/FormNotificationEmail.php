@@ -11,6 +11,7 @@ use Statamic\Fields\Value;
 use Statamic\Forms\Email;
 use Statamic\Forms\Submission;
 use Statamic\Support\Arr;
+use UAMSWeb\Aether\Forms\Settings\Http\Middleware\DeclareAttachToEmailSetting;
 use UAMSWeb\Aether\Forms\Settings\Support\EmailMessageBody;
 use UAMSWeb\Aether\Forms\Settings\Support\ReplicatorEmailRows;
 use UAMSWeb\Aether\Forms\Settings\Support\SubmittedFieldDisplay;
@@ -37,7 +38,7 @@ use UAMSWeb\Aether\Forms\Settings\Support\SubmittedFieldDisplay;
  * on a non-string. {@see self::parseConfig()} renders only the string fields and passes the
  * rest through untouched.
  *
- * It also makes the custom Assets fieldtype's per-field `attach_to_email` toggle the single
+ * It also makes the per-field `attach_to_email` toggle, which {@see DeclareAttachToEmailSetting} declares, the single
  * source of truth for which uploads attach (UAMS-Web/uams-statamic-archive#196): {@see self::addAttachments()} hides
  * un-flagged Assets fields from the parent's (notification-gated) attachment pass.
  *
@@ -190,8 +191,8 @@ final class FormNotificationEmail extends Email
      *
      * The parent gates on the notification's `attachments` toggle (which selects *which*
      * notifications carry attachments) and then attaches every `assets`/`files` field's
-     * uploads. This project's custom Assets fieldtype adds a per-field `attach_to_email`
-     * toggle that is the single source of truth for *whether* that field's uploads attach.
+     * uploads. The add-on declares a per-field `attach_to_email` toggle ({@see DeclareAttachToEmailSetting})
+     * that is the single source of truth for *whether* that field's uploads attach.
      * We honor it by hiding the un-flagged Assets fields from the parent's attachment pass
      * (so only flagged fields attach, none twice), then restoring the data the later
      * `addData()` render reads. `files` fields and the notification-level gate are left to
