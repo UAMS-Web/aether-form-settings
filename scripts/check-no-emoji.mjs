@@ -10,6 +10,11 @@
 // not reach source files in this repository, and whether it should is a
 // separate scope question (UAMS-Web/uams-statamic-archive#2234).
 //
+// WHY A LOCAL COPY IS KEPT (UAMS-Web/aether-form-settings#209). The synced
+// .claude/skills/writing-comments/scripts/check-no-emoji.mjs, which the shared CI chain runs,
+// does not read `.github/`. This script does, so `composer test:scripts` runs both and the
+// `scripts` job in ci.yml runs this one. Remove it once the synced script sweeps `.github/`.
+//
 // Two traps this implementation exists to avoid, both measured:
 //
 //   1. DECODING. A `perl -ne` scan over a code-point range matches nothing
