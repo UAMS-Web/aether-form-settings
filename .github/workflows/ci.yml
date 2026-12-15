@@ -5,26 +5,27 @@ name: CI
 # synced files, no-emoji, aggregate-needs, Pint, Rector, PHPStan, mutate-ignore, mutate, Pest) lives
 # in that repository; its checks report as `checks / <job name> (<operating system>)`. The
 # `.claude/skills/code-quality/templates/ci.yml` template in UAMS-Web/uams-claude-skills is the
-# form this file adopts (UAMS-Web/uams-claude-skills#487). The jobs below the call are this
-# repository's own: they are not in the chain, so they stay here as plain jobs. When a job's
-# command changes here, change the matching `composer` script (and the other way round).
+# form this file adopts (UAMS-Web/uams-claude-skills#487). The jobs below the chain call are this
+# repository's own: they are not in the chain. `audit` is a second call, to this repository's
+# `audit.yml`, and the rest are plain jobs. When a job's command changes here, change the matching
+# `composer` script (and the other way round).
 #
 # THE PIN. `uses:` names a release tag of the reusable workflow, never a branch, so a change to
 # the chain reaches this repository only when the tag here moves. Dependabot's `github-actions`
 # updates open the pull requests that move it, and a person can move it too.
 # The inputs: `windows-jobs: pest` adds a windows-latest leg to the chain's Pest job, and every
-# other chain job stays on ubuntu-latest; `mutate-paths: src` is the path `composer mutate` covers. The `mutate` job is on:
-# a pull request or a push mutates only the changed files, and the weekly `schedule` below (or a
-# manual run) mutates all of `src/`.
+# other chain job stays on ubuntu-latest; `mutate-paths: src` is the path `composer mutate` covers.
+# The `mutate` job is on: a pull request or a push mutates only the changed files, and the weekly
+# `schedule` below (or a manual run) mutates all of `src/`.
 #
 # REQUIRED CHECKS. The organization ruleset for this repository requires three contexts: `CI`,
 # `Attribution footer` and `Closing keywords`. No other job name is required, so renaming or
 # adding a job needs no ruleset change. Do not rename `CI`. Job names must stay unique across all
 # workflows in this repository, because two jobs under one name report one check.
 #
-# THE `CI` AGGREGATE. The last job, `ci` (named `CI`), `needs:` the call and every plain job in
+# THE `CI` AGGREGATE. The last job, `ci` (named `CI`), `needs:` both calls and every plain job in
 # this file, runs `if: always()`, and fails unless each one succeeded (a `skipped` or `cancelled`
-# job fails it). The call's own `Chain result` job needs every job in the chain, so the call is
+# job fails it). The chain call's own `Chain result` job needs every job in the chain, so the call is
 # `success` only when each of them succeeded. Adding, renaming or removing a plain job here means
 # changing the `needs:` list of `CI` in the same change: a job left out of it is required by
 # nothing. The chain's `aggregate-needs` job runs `check-aggregate-needs.mjs`, which fails, naming
