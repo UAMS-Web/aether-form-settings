@@ -10,9 +10,10 @@ name: CI
 # command changes here, change the matching `composer` script (and the other way round).
 #
 # THE PIN. `uses:` names a release tag of the reusable workflow, never a branch, so a change to
-# the chain reaches this repository only when the tag here moves. Dependabot does not move it.
-# The inputs: `linux-only: true` keeps every chain job on ubuntu-latest, as this workflow ran
-# before the call; `mutate-paths: src` is the path `composer mutate` covers. The `mutate` job is on:
+# the chain reaches this repository only when the tag here moves. Dependabot's `github-actions`
+# updates open the pull requests that move it, and a person can move it too.
+# The inputs: `windows-jobs: pest` adds a windows-latest leg to the chain's Pest job, and every
+# other chain job stays on ubuntu-latest; `mutate-paths: src` is the path `composer mutate` covers. The `mutate` job is on:
 # a pull request or a push mutates only the changed files, and the weekly `schedule` below (or a
 # manual run) mutates all of `src/`.
 #
@@ -61,7 +62,9 @@ jobs:
   checks:
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.29.1
     with:
-      linux-only: true
+      # Pest also runs on Windows: path separators and file locking have failed there and not on
+      # Linux (UAMS-Web/aether-form-settings#44, and the license-check lock in tests/TestCase.php).
+      windows-jobs: pest
       mutate-paths: src
 
   # Not in the chain: the repository's decision log has an order a person can break by hand.
