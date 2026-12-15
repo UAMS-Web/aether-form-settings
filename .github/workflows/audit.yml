@@ -1,0 +1,32 @@
+name: Composer audit
+
+# Fails when a locked package has a security advisory that `composer.json` does not ignore.
+# ci.yml calls it on every pull request and push, under the `needs:` of `CI`, and the schedule
+# below runs it alone each day against the default branch, so an advisory published after a
+# merge is seen without starting the rest of CI (UAMS-Web/aether-form-settings#207).
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Locked packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      # Reads composer.lock, so it needs no install. Abandoned packages are not advisories.
+      - run: composer audit --locked --abandoned=ignore

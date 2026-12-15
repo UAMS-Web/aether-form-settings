@@ -67,6 +67,11 @@ jobs:
       windows-jobs: pest
       mutate-paths: src
 
+  # In a workflow of its own, so that the daily run does not start the rest of this one.
+  audit:
+    name: Composer audit
+    uses: ./.github/workflows/audit.yml
+
   # Not in the chain: the repository's decision log has an order a person can break by hand.
   decision-log:
     name: Decision log order
@@ -230,7 +235,7 @@ jobs:
   # when a needed job failed, so it reports a failure rather than staying pending.
   ci:
     name: CI
-    needs: [checks, decision-log, scripts, spell, built-assets, parallel-safe, mutate-ignore-breadth, compatibility]
+    needs: [checks, audit, decision-log, scripts, spell, built-assets, parallel-safe, mutate-ignore-breadth, compatibility]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
