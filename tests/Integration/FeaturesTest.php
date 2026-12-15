@@ -252,7 +252,12 @@ it("keeps a host's own copy ahead of the add-on's email view when the host view 
         expect(max($host))->toBeLessThan($own);
     } finally {
         if (is_link($base.'/link')) {
-            unlink($base.'/link');
+            // Windows removes a directory symlink with rmdir(), and refuses unlink()
+            if (PHP_OS_FAMILY === 'Windows') {
+                rmdir($base.'/link');
+            } else {
+                unlink($base.'/link');
+            }
         }
 
         rmdir($base.'/real/vendor/statamic');
