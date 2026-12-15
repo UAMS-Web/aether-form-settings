@@ -149,3 +149,11 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Dropping the filter: uploads that are not sent today would start being emailed. Restoring the toggle in `aether-fieldtypes`: it would show on sites where nothing reads it. Declaring it for good at boot with `appendConfigField()`: it would show in collection and every other blueprint too, and it would miss a subclass that another add-on registers for `assets`.
 
 **Companion.** `UAMS-Web/aether-fieldtypes#229`; `UAMS-Web/aether-wordpress-importer#769` writes the key.
+
+## 2026-12-14: The `statamic/cms` floor is `^6.43.2` (#210)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`. The repository owner decided that every repository raises its floor to it. The 6.43.x hold is unchanged.
+
+**Why.** `uams-web/patches-statamic-cms` pins an exact 6.43 release and the version in use is on the 6.43 or later line, so the older releases `^6.35` allowed were not tested.
+
+**Rejected.** Keeping `^6.35`: it promises releases that nothing here tests.
