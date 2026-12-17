@@ -131,8 +131,12 @@ final class DeclareAttachToEmailSetting
             $path = substr($path, \strlen($base));
         }
 
+        // Match on this request's own host: a cached route table reads the host, and a site that limits
+        // its trusted hosts refuses the `localhost` that a path alone would be given
+        $url = $request->getSchemeAndHttpHost().$path;
+
         try {
-            $route = $this->router->getRoutes()->match(Request::create($path));
+            $route = $this->router->getRoutes()->match(Request::create($url));
         } catch (HttpException) {
             // A referer that matches no route is no form blueprint
             return false;
