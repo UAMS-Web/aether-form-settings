@@ -16,7 +16,11 @@ name: CI
 # The inputs: `windows-jobs: pest` adds a windows-latest leg to the chain's Pest job, and every
 # other chain job stays on ubuntu-latest; `mutate-paths: src` is the path `composer mutate` covers.
 # The `mutate` job is on: a pull request or a push mutates only the changed files, and the weekly
-# `schedule` below (or a manual run) mutates all of `src/`.
+# `schedule` below (or a manual run) mutates all of `src/`. The same job runs the breadth check on
+# `@pest-mutate-ignore` annotations (`Mutation annotations (breadth)`), against
+# `tests/mutate-ignore-breadth.baseline.json`; run it locally with
+# `php .claude/skills/pest-testing/scripts/check-mutate-ignore-breadth.php` when the
+# `pre-push-check` rule says to.
 #
 # REQUIRED CHECKS. The organization ruleset for this repository requires three contexts: `CI`,
 # `Attribution footer` and `Closing keywords`. No other job name is required, so renaming or
@@ -175,22 +179,6 @@ jobs:
       # Dependency-free, so it needs PHP and nothing else.
       - run: composer test:parallel-safe
 
-  # Measures, with the installed mutation plugin, how many mutants each `@pest-mutate-ignore`
-  # annotation removes, and fails on one that removes more than one mutant of a mutator it names,
-  # or none. The chain's `mutate-ignore` job reads only the marker text, which cannot see breadth.
-  # Findings that cannot be narrowed are recorded in `tests/mutate-ignore-breadth.baseline.json`,
-  # which the script reads by default and which may only shrink: an entry that no longer occurs
-  # fails the run too. No `composer` script wraps it, so `composer ci` stays fast; the
-  # `pre-push-check` rule says when to run it locally.
-  mutate-ignore-breadth:
-    name: Mutation annotations (one mutant each)
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-      - run: php .claude/skills/pest-testing/scripts/check-mutate-ignore-breadth.php
-
   # The add-on promises `statamic/cms` at its `composer.json` constraint and PHP ^8.4, and every
   # job above runs one combination. These legs run the dependency-sensitive checks (Larastan and
   # Pest) against the others:
@@ -236,7 +224,7 @@ jobs:
   # when a needed job failed, so it reports a failure rather than staying pending.
   ci:
     name: CI
-    needs: [checks, audit, decision-log, scripts, spell, built-assets, parallel-safe, mutate-ignore-breadth, compatibility]
+    needs: [checks, audit, decision-log, scripts, spell, built-assets, parallel-safe, compatibility]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
