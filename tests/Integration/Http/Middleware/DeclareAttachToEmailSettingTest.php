@@ -5,9 +5,12 @@ declare(strict_types=1);
 // cspell:ignore subcp
 
 use Illuminate\Http\Request;
+use Illuminate\Routing\CompiledRouteCollection;
 use Illuminate\Routing\Route;
+use Illuminate\Routing\RouteCollection;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Collection;
+use Statamic\Auth\File\User;
 use Statamic\Fields\Field;
 use Statamic\Fields\FieldTransformer;
 use Statamic\Fields\Fieldtype;
@@ -54,6 +57,9 @@ function attachSettingRequest(string $route, ?string $referer, array $payload = 
 }
 
 afterEach(function (): void {
+    // Trusted hosts are static too, so a test that limits them would limit the next one
+    Request::setTrustedHosts([]);
+
     // Statamic's appended config fields are static, so they outlive the application a test boots
     Closure::bind(static function (): void {
         $map = mustBeArray(Fieldtype::$extraConfigFields, 'appended config fields');
@@ -208,6 +214,39 @@ it('reads the referer of a site served from a subdirectory without its base path
     'the form blueprint under the base path' => ['/sub/cp/fields/blueprints/forms/contact/edit', true],
     'the form blueprint outside the base path, matched as it stands' => ['/cp/fields/blueprints/forms/contact/edit', true],
     "a path that only begins with the base path's text" => ['/subcp/fields/blueprints/forms/contact/edit', false],
+    "a first segment that only begins with the base path's text" => ['/subway/cp/fields/blueprints/forms/contact/edit', false],
+]);
+
+it('answers a field settings request on a site with cached routes and limited trusted hosts', function (string $page, bool $declared): void {
+    $host = 'https://site.example.test';
+    $router = app(Router::class);
+
+    // Sign in first: the test's boot request is for `localhost`, which is refused once the hosts are limited
+    $user = new User;
+    $user->id('editor');
+    $user->email('editor@example.test');
+    $user->makeSuper();
+    $this->actingAs($user);
+
+    // Swap in the compiled route table `route:cache` gives a site, which reads the host of what it matches
+    $router->setCompiledRoutes(mustBe(RouteCollection::class, $router->getRoutes(), 'uncached routes')->compile());
+
+    // Accept the site's own host only, as Laravel's `trustHosts()` middleware does outside local and tests
+    Request::setTrustedHosts(['^site\\.example\\.test$']);
+
+    $response = $this->postJson(
+        $host.'/cp/fields/edit',
+        ['type' => 'assets', 'reference' => false, 'values' => ['type' => 'assets']],
+        ['referer' => $host.$page],
+    );
+
+    $response->assertOk();
+
+    expect($router->getRoutes())->toBeInstanceOf(CompiledRouteCollection::class)
+        ->and(\array_key_exists(DeclareAttachToEmailSetting::SETTING, mustBeArray($response->json('values'), 'values')))->toBe($declared);
+})->with([
+    'from a collection blueprint' => ['/cp/fields/blueprints/collections/pages/page/edit', false],
+    'from a form blueprint' => ['/cp/fields/blueprints/forms/contact/edit', true],
 ]);
 
 it('declares nothing when no route matches the referer', function (): void {
