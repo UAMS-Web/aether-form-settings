@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Validation\ValidationException;
+use Statamic\Fields\Blueprint;
 use UAMSWeb\Aether\Forms\Settings\Fieldtypes\Quiz;
 
 /**
@@ -29,7 +30,10 @@ function quizConfigFailures(bool $weighted, array $weights): array
         array_keys($weights)
     );
 
-    $fields = (new Quiz)->configBlueprint()->fields()->addValues([
+    $blueprint = (new Quiz)->configBlueprint();
+    assert($blueprint instanceof Blueprint);
+
+    $fields = $blueprint->fields()->addValues([
         'question_fieldtype' => 'radio',
         'weighted_score_query' => $weighted,
         'options' => $options,
@@ -37,8 +41,8 @@ function quizConfigFailures(bool $weighted, array $weights): array
 
     try {
         $fields->validate();
-    } catch (ValidationException $exception) {
-        return array_keys($exception->errors());
+    } catch (ValidationException $validationException) {
+        return array_keys($validationException->errors());
     }
 
     return [];

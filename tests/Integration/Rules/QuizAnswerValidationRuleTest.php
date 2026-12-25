@@ -139,7 +139,7 @@ function quizWeightedOptions(array $weights): array
 }
 
 it('requires a numeric weight on every answer when weighted scoring is on', function (mixed $query, array $weights, array $rows): void {
-    $expected = array_map(static fn (int $row): string => __('aether-form-settings::validation.quiz_answer.weighted_score_required', ['row' => $row]), $rows);
+    $expected = array_map(static fn (mixed $row): string => __('aether-form-settings::validation.quiz_answer.weighted_score_required', ['row' => $row]), $rows);
 
     expect(quizAnswerMessages(['question_fieldtype' => 'radio', 'weighted_score_query' => $query], quizWeightedOptions(array_values($weights))))->toBe($expected);
 })->with([
@@ -154,6 +154,7 @@ it('requires a numeric weight on every answer when weighted scoring is on', func
 ]);
 
 it('does not require a weight when weighted scoring is off', function (array $data): void {
+    $data = mustBeStringKeyed($data, 'question data');
     $data['question_fieldtype'] = 'radio';
 
     expect(quizAnswerMessages($data, quizWeightedOptions([null, ''])))->toBe([]);
