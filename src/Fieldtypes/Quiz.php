@@ -369,12 +369,11 @@ class Quiz extends Fieldtype
                                 'field' => [
                                     'type' => 'float',
                                     'display' => 'Weighted Score',
+                                    // Shown only while weighted scoring is on. `$parent.` resolves in this
+                                    // Control Panel condition only, so the weight is required by the
+                                    // `options` grid's QuizAnswerValidation rule, not by a rule here.
                                     'if' => [
                                         '$parent.weighted_score_query' => 'equals true',
-                                    ],
-                                    'validate' => [
-                                        'required_if:$parent.weighted_score_query,true',
-                                        'exclude_unless:$parent.weighted_score_query,true',
                                     ],
                                 ],
                             ],

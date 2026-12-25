@@ -14,6 +14,11 @@ use Illuminate\Contracts\Validation\ValidationRule;
  *
  *   - For radio/select: exactly one answer must be marked as correct
  *   - For checkbox: at least one answer must be marked as correct
+ *   - With weighted scoring enabled: every answer must carry a numeric weight
+ *
+ * The weight is checked here, over the whole grid, because a sub-field rule cannot
+ * read the grid's sibling `weighted_score_query` setting: Statamic resolves `$parent.`
+ * only in the Control Panel's `if:` conditions, never in a server-side rule string.
  */
 class QuizAnswerValidation implements DataAwareRule, ValidationRule
 {
@@ -83,6 +88,25 @@ class QuizAnswerValidation implements DataAwareRule, ValidationRule
 
             // Return early to prevent further validation
             return;
+        }
+
+        // ---
+        // Require a weight on every answer when weighted scoring is enabled
+        // ---
+
+        // Check if the question scores each answer by its own weight
+        if (filter_var($this->data['weighted_score_query'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+            // Walk the answers by position, so the message can name the row
+            foreach (array_values($value) as $index => $option) {
+                // Read the answer's weight, treating a row that is not an array as having none
+                $weight = \is_array($option) ? ($option['weighted_score'] ?? null) : null;
+
+                // Check if the weight is missing, empty, or not a number
+                if (! is_numeric($weight)) {
+                    // Fail validation, naming the answer by its row number
+                    $fail(__('aether-form-settings::validation.quiz_answer.weighted_score_required', ['row' => $index + 1]));
+                }
+            }
         }
 
         // Count correct answers
