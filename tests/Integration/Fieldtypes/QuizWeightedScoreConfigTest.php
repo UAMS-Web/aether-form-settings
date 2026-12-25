@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Validation\ValidationException;
-use Statamic\Fields\Blueprint;
+use Statamic\Fields\Fields;
 use UAMSWeb\Aether\Forms\Settings\Fieldtypes\Quiz;
 
 /**
@@ -30,14 +30,16 @@ function quizConfigFailures(bool $weighted, array $weights): array
         array_keys($weights)
     );
 
-    $blueprint = (new Quiz)->configBlueprint();
-    assert($blueprint instanceof Blueprint);
-
-    $fields = $blueprint->fields()->addValues([
+    $fields = (new Quiz)->configBlueprint()->fields()->addValues([
         'question_fieldtype' => 'radio',
         'weighted_score_query' => $weighted,
         'options' => $options,
     ]);
+
+    // addValues() is untyped in Statamic, so narrow it by control flow for the analyzer
+    if (! $fields instanceof Fields) {
+        throw new RuntimeException('Fields::addValues() did not return a Fields instance.');
+    }
 
     try {
         $fields->validate();
