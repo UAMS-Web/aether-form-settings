@@ -145,6 +145,18 @@ abstract class TestCase extends AddonTestCase
         if ($containersPath !== null) {
             $app['config']->set('statamic.stache.stores.asset-containers.directory', $containersPath);
         }
+
+        // Keep this worker's collections and entries apart too: both stores read one directory,
+        // so a collection file another worker deletes mid-read fails this worker's Stache load
+        foreach (['collections', 'entries'] as $store) {
+            $storePath = self::assetContainersPath(
+                $app['config']->get("statamic.stache.stores.{$store}.directory"),
+                $_SERVER['TEST_TOKEN'] ?? null
+            );
+            if ($storePath !== null) {
+                $app['config']->set("statamic.stache.stores.{$store}.directory", $storePath);
+            }
+        }
     }
 
     /**
