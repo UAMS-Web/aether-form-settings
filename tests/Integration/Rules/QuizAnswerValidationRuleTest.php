@@ -141,7 +141,7 @@ function quizWeightedOptions(array $weights): array
 /**
  * Build the missing-weight message for each given row number.
  *
- * @param  list<mixed>  $rows  The 1-based answer rows that lack a weight.
+ * @param  array<mixed>  $rows  The 1-based answer rows that lack a weight.
  * @return list<string>
  */
 function quizWeightMessages(array $rows): array
