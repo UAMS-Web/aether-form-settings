@@ -230,10 +230,6 @@ it('defines the quiz question config fields', function (): void {
                                 'type' => 'float',
                                 'display' => 'Weighted Score',
                                 'if' => ['$parent.weighted_score_query' => 'equals true'],
-                                'validate' => [
-                                    'required_if:$parent.weighted_score_query,true',
-                                    'exclude_unless:$parent.weighted_score_query,true',
-                                ],
                             ],
                         ],
                     ],
