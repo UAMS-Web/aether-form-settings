@@ -71,6 +71,9 @@ jobs:
       # Linux (UAMS-Web/aether-form-settings#44, and the license-check lock in tests/TestCase.php).
       windows-jobs: pest
       mutate-paths: src
+      # Raises statamic/cms and its dependencies to the newest versions the constraint allows, then
+      # runs `composer stan` and `composer test` (UAMS-Web/aether-form-settings#250).
+      compatibility-highest: true
 
   # In a workflow of its own, so that the daily run does not start the rest of this one.
   audit:
