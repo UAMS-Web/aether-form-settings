@@ -174,13 +174,13 @@ final class FormNotificationEmail extends Email
             ARRAY_FILTER_USE_BOTH
         ));
 
-        // Wrapped in collect() rather than guarded with instanceof: the parent's return type is a
+        // Wrapped in Collection::wrap() (which takes any value) rather than guarded with instanceof: the parent's return type is a
         // Collection from statamic/cms 6.45, where an instanceof guard is dead code to PHPStan, and
         // untyped before it, where `->all()` on the bare value is an error.
         // Equivalent: without the (string) cast, an array key writes the same entry, since PHP
         // normalizes numeric-string keys either way.
         // @pest-mutate-ignore: RemoveStringCast
-        foreach (collect($parsed)->all() as $key => $value) {
+        foreach (Collection::wrap($parsed)->all() as $key => $value) {
             $result[(string) $key] = $value;
         }
 
