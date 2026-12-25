@@ -8,7 +8,7 @@ Found under **Controls** in the fieldtype selector, for collection and form blue
 | --- | --- | --- |
 | Question Fieldtype | `question_fieldtype` | `radio` (default), `checkboxes` or `select`. |
 | Enable Weighted Score | `weighted_score_query` | Off by default. |
-| Answers | `options` | A grid, at least two rows: `is_correct`, `label` (required) and, with weighted scoring on, `weighted_score`. |
+| Answers | `options` | A grid, at least two rows: `is_correct`, `label` (required) and, with weighted scoring on, `weighted_score`, which every row must then carry. |
 | Randomize Order of Answers | `randomize_order` | Off by default. |
 | Enable Answer Explanation | `answer_explanation_query` | Off by default. |
 | Answer Explanation | `answer_explanation` | Required while the explanation is on. |

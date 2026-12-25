@@ -8,7 +8,7 @@ In the form's blueprint add a field of the **Quiz Question** fieldtype (handle `
 
 - **Question Fieldtype**: **Radio Buttons** (the default), **Checkboxes** or **Drop-Down List**.
 - **Answers**: at least two rows, each with an **Answer Label** (required) and a **Correct Answer** toggle.
-- **Enable Weighted Score**: off, a question scores `1` when answered correctly and `0` otherwise. On, each answer row gains a **Weighted Score** and a question scores the sum of the selected answers' weights, whether or not they are correct.
+- **Enable Weighted Score**: off, a question scores `1` when answered correctly and `0` otherwise. On, each answer row gains a **Weighted Score**, which every answer must carry (saving a question with a blank weight is refused), and a question scores the sum of the selected answers' weights, whether or not they are correct.
 - **Randomize Order of Answers**: shows the answers in a different order each time.
 - **Enable Answer Explanation** and **Answer Explanation**: text shown with the question's results.
 

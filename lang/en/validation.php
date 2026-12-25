@@ -22,6 +22,7 @@ return [
     'quiz_answer' => [
         'array' => 'The quiz answers must be an array.',
         'not_an_option' => 'Choose an answer from the ones this question offers.',
+        'weighted_score_required' => 'Answer :row needs a weighted score, because weighted scoring is enabled.',
         'marked_correct' => [
             'exactly_one' => 'Exactly one answer must be marked as correct.',
             'at_least_one' => 'At least one answer must be marked as correct.',

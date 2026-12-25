@@ -126,3 +126,60 @@ it('returns the same instance from setData for chaining', function (): void {
 
     expect($rule->setData([]))->toBe($rule);
 });
+
+/**
+ * Build a list of answers, one per weight, each marked correct for the first and carrying that `weighted_score`.
+ *
+ * @param  list<mixed>  $weights  The `weighted_score` value of each answer.
+ * @return list<array{label: string, is_correct: bool, weighted_score: mixed}>
+ */
+function quizWeightedOptions(array $weights): array
+{
+    return array_map(static fn (mixed $weight, int $index): array => ['label' => "Option {$index}", 'is_correct' => $index === 0, 'weighted_score' => $weight], $weights, array_keys($weights));
+}
+
+it('requires a numeric weight on every answer when weighted scoring is on', function (mixed $query, array $weights, array $rows): void {
+    $expected = array_map(static fn (int $row): string => __('aether-form-settings::validation.quiz_answer.weighted_score_required', ['row' => $row]), $rows);
+
+    expect(quizAnswerMessages(['question_fieldtype' => 'radio', 'weighted_score_query' => $query], quizWeightedOptions(array_values($weights))))->toBe($expected);
+})->with([
+    'a weight on every answer' => [true, [2.0, 0.5], []],
+    'a zero weight' => [true, [1, 0], []],
+    'a numeric string weight' => [true, ['2', '0.5'], []],
+    'a missing weight on the second answer' => [true, [2.0, null], [2]],
+    'an empty string weight' => [true, ['', 1.0], [1]],
+    'a non-numeric weight' => [true, ['abc', 'x'], [1, 2]],
+    'a boolean weight' => [true, [true, 1.0], [1]],
+    'the toggle submitted as the string true' => ['true', [null, 1.0], [1]],
+]);
+
+it('does not require a weight when weighted scoring is off', function (array $data): void {
+    $data['question_fieldtype'] = 'radio';
+
+    expect(quizAnswerMessages($data, quizWeightedOptions([null, ''])))->toBe([]);
+})->with([
+    'toggle off' => [['weighted_score_query' => false]],
+    'toggle absent' => [[]],
+    'toggle null' => [['weighted_score_query' => null]],
+    'toggle the string false' => [['weighted_score_query' => 'false']],
+]);
+
+it('names the answer row by its position, whatever the list keys are', function (): void {
+    $options = ['a' => ['label' => 'A', 'is_correct' => true, 'weighted_score' => 1], 'b' => ['label' => 'B', 'is_correct' => false]];
+
+    expect(quizAnswerMessages(['question_fieldtype' => 'radio', 'weighted_score_query' => true], $options))
+        ->toBe([__('aether-form-settings::validation.quiz_answer.weighted_score_required', ['row' => 2])]);
+});
+
+it('counts an answer that is not an array as missing its weight', function (): void {
+    expect(quizAnswerMessages(['question_fieldtype' => 'radio', 'weighted_score_query' => true], ['Option 0']))
+        ->toContain(__('aether-form-settings::validation.quiz_answer.weighted_score_required', ['row' => 1]));
+});
+
+it('reports a missing weight beside the correct-answer failure', function (): void {
+    expect(quizAnswerMessages(['question_fieldtype' => 'radio', 'weighted_score_query' => true], [['label' => 'A', 'is_correct' => false]]))
+        ->toBe([
+            __('aether-form-settings::validation.quiz_answer.weighted_score_required', ['row' => 1]),
+            __('aether-form-settings::validation.quiz_answer.marked_correct.exactly_one'),
+        ]);
+});
