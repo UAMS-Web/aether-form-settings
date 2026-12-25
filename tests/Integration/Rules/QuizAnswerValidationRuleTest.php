@@ -138,8 +138,27 @@ function quizWeightedOptions(array $weights): array
     return array_map(static fn (mixed $weight, int $index): array => ['label' => "Option {$index}", 'is_correct' => $index === 0, 'weighted_score' => $weight], $weights, array_keys($weights));
 }
 
+/**
+ * Build the missing-weight message for each given row number.
+ *
+ * @param  list<mixed>  $rows  The 1-based answer rows that lack a weight.
+ * @return list<string>
+ */
+function quizWeightMessages(array $rows): array
+{
+    $messages = [];
+
+    foreach ($rows as $row) {
+        if (\is_int($row)) {
+            $messages[] = __('aether-form-settings::validation.quiz_answer.weighted_score_required', ['row' => $row]);
+        }
+    }
+
+    return $messages;
+}
+
 it('requires a numeric weight on every answer when weighted scoring is on', function (mixed $query, array $weights, array $rows): void {
-    $expected = array_map(static fn (mixed $row): string => __('aether-form-settings::validation.quiz_answer.weighted_score_required', ['row' => (int) $row]), $rows);
+    $expected = quizWeightMessages($rows);
 
     expect(quizAnswerMessages(['question_fieldtype' => 'radio', 'weighted_score_query' => $query], quizWeightedOptions(array_values($weights))))->toBe($expected);
 })->with([
