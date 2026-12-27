@@ -8,7 +8,7 @@ With the `control_panel` switch on (see [Configuration](Configuration.md)), the 
 | Restrictions | `limit_entries`, `schedule_form_query`, `require_login_query` and their messages | [Restriction states](Restriction-states.md) |
 | Quiz Settings | `quiz_grading`, `quiz_pass_percent`, `quiz_grades` | [Score a quiz](Score-a-quiz.md) |
 
-The email notifications Statamic already shows on this screen gain columns too: see [Send notifications](Send-notifications.md). Another package can add a section of its own: see [Extending the add-on](Extending.md).
+On Statamic 6.43 the email notifications on this screen gain columns too: see [Send notifications](Send-notifications.md). Another package can add a section of its own: see [Extending the add-on](Extending.md).
 
 ## Heading and Description
 
@@ -38,6 +38,6 @@ The add-on stores both and shows neither: a template reads them from the form.
 | Message to Display When the Form is Pending | `schedule_pending_message` | Shown before the start date. |
 | Message to Display When the Form Has Expired | `schedule_expired_message` | Shown after the end date. |
 | Require the User to Be Logged In | `require_login_query` | Switch on to refuse visitors who are not logged in. |
-| Message to Display When the User is Not Logged In | `require_login_message` | Shown for the `login_required` state. |
+| Message to Display When the User is Not Logged In | `require_login_message` | Shown for the `login_required` state. On Statamic 6.44 and later this is Statamic's own **Require Login Message**, in its **Access** section. |
 
 The states these produce, and the order they are checked in, are on [Restriction states](Restriction-states.md).

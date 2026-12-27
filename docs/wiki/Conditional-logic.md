@@ -2,10 +2,10 @@ The **Conditional Logic** field appears on each notification and each additional
 
 ## How it is evaluated
 
-- **No conditions always passes.** Leave the field empty to always send or always choose.
+- **No conditions always passes.** Leave the field empty to always send or always choose. In a hand-edited or imported form, remove the key: an empty `if_any`, `show_when_any`, `unless` or `hide_when` group does not pass.
 - **All or any.** A condition group written with `if` passes when every condition passes. The `_any` forms (`if_any`) pass when at least one does. The `unless` and `hide_when` forms invert the result.
 - **Keys** the evaluator reads: `if`, `if_any`, `show_when`, `show_when_any`, `unless`, `unless_any`, `hide_when` and `hide_when_any`. Only the first recognized key in a field is evaluated, and `always_save` is ignored.
-- **Operators:** `equals`, `not`, `contains`, `contains_any`, `includes_any`, `===`, `!==`, `>`, `>=`, `<`, `<=` and `custom`. An unknown operator is evaluated as `equals`. `includes_any` tests membership in a list, where `contains_any` tests for a substring.
+- **Operators:** `equals`, `not`, `contains`, `contains_any`, `includes_any`, `===`, `!==`, `>`, `>=`, `<`, `<=` and `custom`. An unknown operator is evaluated as `equals`. `includes_any` tests membership in a list, where `contains_any` tests for a substring. `custom` always counts as met, because a custom JavaScript condition cannot run on the server. Under `unless` or `hide_when`, which invert the outcome, it counts against the group: do not use it to limit a notification or a confirmation. Stored routing rows may also use `starts_with` and `ends_with`.
 
 A condition names a field handle, an operator and a value.
 

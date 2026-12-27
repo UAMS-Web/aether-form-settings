@@ -1,5 +1,7 @@
 The `form_restriction` tag reports whether a form is open, so a page can show a closed message instead of the form. A submission is refused on the same rules, in the order below, and the first one a form violates decides the state.
 
+Statamic 6.44 and later also have **Access** settings of their own (a close date, a submission limit and required login). They refuse a submission first, with their own message, and the tag does not read them, so it can report `open` for a form those settings have closed.
+
 | Order | State | When | Message shown |
 | --- | --- | --- | --- |
 | 1 | `login_required` | **Require the User to Be Logged In** is on and the visitor is not logged in. | **Message to Display When the User is Not Logged In** |
