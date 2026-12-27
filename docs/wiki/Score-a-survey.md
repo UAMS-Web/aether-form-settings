@@ -4,7 +4,7 @@ Survey scoring is on unless `quiz_scoring` is off (see [Configuration](Configura
 
 ## 1. Add Likert scale questions
 
-In the form's blueprint add a field of the **Likert Scale** fieldtype (handle `likert_scale`) for each question. In its settings:
+In the form's blueprint add a field of the **Likert Scale** fieldtype (handle `likert_scale`) for each question. Statamic does not offer it in a form's field list until the application allows it: call `\UAMSWeb\Aether\Forms\Settings\Fieldtypes\LikertScale::makeSelectableInForms()` in a service provider's `boot()`, or add the field to the form's blueprint file with `type: likert_scale`. In its settings:
 
 - **Scale Type**: **Agreement**, **Experience**, **Frequency (With "Always")**, **Frequency (Without "Always")**, **Likelihood**, **Quality** or **Satisfaction**.
 - **Number of Points**: from **Two Points** to **Ten Points**. Each point has a numeric value, with the highest rating worth the most.

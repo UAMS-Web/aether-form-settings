@@ -17,11 +17,11 @@ The switch is off by default, so a submission is saved without any of this until
 | `_user_agent`, `_ip`, `_referrer` | The visitor's browser, IP address and referring page. |
 | `_submitted_at` | The time, in ISO 8601. |
 
-A field of the same name that an editor defined is never overwritten.
+A value submitted in a field of the same name is never overwritten. If that field is left blank, the metadata fills it.
 
 ## Queued notifications
 
-The visitor's IP address, referrer, query parameters and site are also captured when the form is submitted and carried to the notification job, so the tags that read the request render the submitter's values on a queue worker. A warning is logged when a form email is queued on a non-sync connection without that context. See [Send notifications](Send-notifications.md).
+The visitor's IP address, referrer, query parameters and site are also captured when the form is submitted and carried to the notification job, where `FormRequestContext::active()` returns them while the email renders. The add-on includes no tag that prints them: the application's own tags must read them from there. A warning is logged when a form email is queued on a non-sync connection without that context. See [Send notifications](Send-notifications.md).
 
 ## Several sites
 

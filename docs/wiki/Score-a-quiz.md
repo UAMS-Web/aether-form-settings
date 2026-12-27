@@ -20,7 +20,7 @@ On the form's settings screen open **Quiz Settings** and set **Grading**:
 
 | Choice | Fields | `{{ quiz:grade }}` and `{{ quiz:passfail }}` |
 | --- | --- | --- |
-| **No grading** (default) | none | Both are empty: no grades or passing percentage are stored. |
+| **No grading** (default) | none | Both are empty on a form that was never graded. A form switched back to **No grading** keeps its stored passing percentage or grades, and the tags keep using them until `quiz_pass_percent` and `quiz_grades` are removed from the form's YAML file. |
 | **Pass / Fail** | **Passing Percentage**, 0 to 100 | `{{ quiz:passfail }}` is `Passed` when the score percentage reaches it, otherwise `Failed`. |
 | **Letter grades** | **Letter Grades**, each a **Grade** and a **Minimum %** | `{{ quiz:grade }}` is the highest grade whose minimum the percentage meets or exceeds. |
 

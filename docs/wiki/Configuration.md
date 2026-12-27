@@ -1,4 +1,4 @@
-The add-on has five feature switches, all in `features` of `config/aether-form-settings.php`. Each defaults to `true` except `submission_data`, so installing the add-on changes nothing until a form is configured. Publish the file with `php artisan vendor:publish --tag=aether-form-settings-config`.
+The add-on has five feature switches, all in `features` of `config/aether-form-settings.php`. Each defaults to `true` except `submission_data`. Installing the add-on leaves existing forms as they were, with one exception: a notification with **Attachments** on stops attaching upload fields until each field is flagged (see [Send notifications](Send-notifications.md)). Publish the file with `php artisan vendor:publish --tag=aether-form-settings-config`.
 
 | Key | Environment variable | Default | Effect when `false` |
 | --- | --- | --- | --- |
