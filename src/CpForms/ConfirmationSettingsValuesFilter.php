@@ -111,6 +111,19 @@ final readonly class ConfirmationSettingsValuesFilter
             $filtered['confirmation_replace_entry'] = $value['confirmation_replace_entry'];
         }
 
+        // Check if confirmation type sends the visitor to an address and a query string is set
+        if (
+            in_array($confirmationType, ['redirect', 'entry'], true)
+            && $this->conditionEvaluator->shouldIncludeField(
+                $value,
+                'confirmation_query_string',
+                '!empty'
+            )
+        ) {
+            // Include the query string appended to that address in filtered results
+            $filtered['confirmation_query_string'] = $value['confirmation_query_string'];
+        }
+
         // Return the filtered confirmation settings
         return $filtered;
     }

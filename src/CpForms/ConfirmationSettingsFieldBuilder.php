@@ -116,7 +116,7 @@ final class ConfirmationSettingsFieldBuilder
                     'type' => 'text',
                     'display' => 'Query String',
                     'instructions' => 'Add a query string to the destination URL.',
-                    'placeholder' => 'e.g., foo={{ submission:bar }}&baz={{ submission:qux }}',
+                    'placeholder' => 'e.g., foo={{ bar }}&baz={{ qux }}',
                     'prepend' => '?',
                     'if' => [
                         'confirmation_type' => 'contains_any redirect,entry',
