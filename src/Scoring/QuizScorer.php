@@ -268,6 +268,11 @@ final class QuizScorer
      */
     private function grade(Form $form, float $percent): string
     {
+        // A form switched to another kind of grading keeps its old grades in storage, so the choice decides
+        if (! $this->gradingAllows($form, 'letter')) {
+            return '';
+        }
+
         $grades = $form->get('quiz_grades');
 
         if (! \is_array($grades)) {
@@ -314,10 +319,35 @@ final class QuizScorer
     }
 
     /**
+     * Whether the form's chosen grading allows a kind of result.
+     *
+     * The form stores its choice as `quiz_grading` (`none`, `passfail` or `letter`). A form saved
+     * before the setting existed has none stored, and then every kind it holds values for is allowed.
+     *
+     * @param  string  $kind  The grading choice that produces the result: `letter` or `passfail`.
+     */
+    private function gradingAllows(Form $form, string $kind): bool
+    {
+        $grading = $form->get('quiz_grading');
+
+        // No stored choice: score from the values the form holds
+        if (! \is_string($grading) || $grading === '') {
+            return true;
+        }
+
+        return $grading === $kind;
+    }
+
+    /**
      * The pass/fail result for a percentage, or null when no pass threshold is configured.
      */
     private function pass(Form $form, float $percent): ?bool
     {
+        // A form switched to another kind of grading keeps its old pass percentage in storage, so the choice decides
+        if (! $this->gradingAllows($form, 'passfail')) {
+            return null;
+        }
+
         $passPercent = $form->get('quiz_pass_percent');
 
         if (! is_numeric($passPercent)) {
