@@ -21,6 +21,8 @@ use UAMSWeb\Aether\Forms\Settings\Support\CurrentSubmissionSite;
 use UAMSWeb\Aether\Forms\Settings\Support\FormRequestSubmissionContext;
 use UAMSWeb\Aether\Forms\Settings\Support\NullSubmissionContext;
 use UAMSWeb\Aether\Forms\Settings\Tests\Fixtures\Host\HostEventServiceProvider;
+use UAMSWeb\Aether\Forms\Settings\Tests\Fixtures\Host\HostSubmissionContext;
+use UAMSWeb\Aether\Forms\Settings\Tests\Fixtures\Host\HostSubmissionContextServiceProvider;
 use UAMSWeb\Aether\Forms\Settings\Tests\Fixtures\Host\RefuseEverySubmission;
 
 /**
@@ -130,6 +132,13 @@ it('registers the listeners and the capturing context when it is on', function (
     expect(submissionDataListeners(SubmissionCreating::class))->toContain(AppendSubmissionMetadata::class)
         ->and(submissionDataListeners(FormSubmitted::class))->toContain(CaptureFormRequestContext::class)
         ->and(app(SubmissionContext::class))->toBeInstanceOf(FormRequestSubmissionContext::class);
+});
+
+it('keeps a submission context the host bound when it is on', function (): void {
+    $this->rebootWithConfig(['aether-form-settings.features.submission_data' => true]);
+    $this->rebootWithHostProviders([HostSubmissionContextServiceProvider::class]);
+
+    expect(app(SubmissionContext::class))->toBeInstanceOf(HostSubmissionContext::class);
 });
 
 it('registers each listener once when it is on', function (): void {

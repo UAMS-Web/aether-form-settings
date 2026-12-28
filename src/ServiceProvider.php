@@ -161,8 +161,12 @@ class ServiceProvider extends AddonServiceProvider
      */
     private function registerSubmissionData(): void
     {
-        // Hand the captured request context to the notification job instead of capturing nothing
-        $this->app->bind(SubmissionContext::class, FormRequestSubmissionContext::class);
+        // Hand the captured request context to the notification job instead of capturing nothing, unless the
+        // host bound a context of its own: only the add-on's own default is replaced. `bindIf()` cannot tell,
+        // because the default is already bound by now.
+        if ($this->app->make(SubmissionContext::class) instanceof NullSubmissionContext) {
+            $this->app->bind(SubmissionContext::class, FormRequestSubmissionContext::class);
+        }
 
         $events = $this->app->make(Dispatcher::class);
         $events->listen(SubmissionCreating::class, AppendSubmissionMetadata::class);

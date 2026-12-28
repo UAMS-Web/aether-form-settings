@@ -7,7 +7,7 @@ The add-on has three extension points, each an interface in the `UAMSWeb\Aether\
 - `capture(Submission $submission): ?array` runs when the form is submitted and returns a plain array that serializes onto the job, or `null`.
 - `during(array $context, callable $send): mixed` makes that context active while the email is sent, and returns what `$send` returns.
 
-The add-on's default binding captures nothing. The `submission_data` switch binds one that carries the request's IP address, referrer, query parameters and site (see [Save submission data](Save-submission-data.md)). With the switch off, a host's own binding is kept. With it on, the add-on's binding replaces one made in a provider's `register()` or `boot()`.
+The add-on's default binding captures nothing. The `submission_data` switch binds one that carries the request's IP address, referrer, query parameters and site (see [Save submission data](Save-submission-data.md)). A host's own binding made in a provider's `register()` is kept whether the switch is off or on. With the switch on and no host binding, the add-on's binding is used.
 
 ## Submission site
 
