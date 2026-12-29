@@ -2,16 +2,20 @@
 
 declare(strict_types=1);
 
+use Statamic\Fields\Fieldtype;
+use Statamic\Fields\FieldtypeRepository;
+
 /**
  * Which of the add-on's fieldtypes a form's blueprint offers in its field list: the two an
  * editor builds a form from, and not the four that only draw the form settings screen.
  *
  * @command  vendor/bin/pest tests/Integration/Fieldtypes/FormFieldListTest.php
  */
-it('offers a fieldtype in a form\'s field list only when an editor builds a form from it', function (string $handle, bool $offered): void {
-    $class = app('statamic.fieldtypes')->get($handle);
+it("offers a fieldtype in a form's field list only when an editor builds a form from it", function (string $handle, bool $offered): void {
+    $fieldtype = app(FieldtypeRepository::class)->find($handle);
+    assert($fieldtype instanceof Fieldtype);
 
-    expect(new $class()->selectableInForms())->toBe($offered);
+    expect($fieldtype->selectableInForms())->toBe($offered);
 })->with([
     'likert_scale' => ['likert_scale', true],
     'quiz' => ['quiz', true],
