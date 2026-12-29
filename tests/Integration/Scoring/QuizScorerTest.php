@@ -673,6 +673,39 @@ it('leaves pass empty when the pass threshold is not a number', function (): voi
     expect(app(QuizScorer::class)->score($form, ['q1' => 'Paris'])->pass)->toBeNull();
 });
 
+it('gives only the result of the chosen grading, whatever else the form still stores', function (string $grading, string $grade, ?bool $pass): void {
+    $form = gradedQuizForm([
+        'quiz_grading' => $grading,
+        'quiz_pass_percent' => 50,
+        'quiz_grades' => [['text' => 'A', 'value' => 90], ['text' => 'C', 'value' => 50]],
+    ]);
+
+    $results = app(QuizScorer::class)->score($form, ['q1' => 'Paris', 'q2' => 'Paris']);
+
+    expect($results->grade)->toBe($grade)
+        ->and($results->pass)->toBe($pass);
+})->with([
+    'no grading' => ['none', '', null],
+    'pass and fail' => ['passfail', '', true],
+    'letter grades' => ['letter', 'A', null],
+]);
+
+it('scores from the values a form holds when it stores no grading choice', function (mixed $grading): void {
+    $form = gradedQuizForm([
+        'quiz_grading' => $grading,
+        'quiz_pass_percent' => 50,
+        'quiz_grades' => [['text' => 'A', 'value' => 90]],
+    ]);
+
+    $results = app(QuizScorer::class)->score($form, ['q1' => 'Paris', 'q2' => 'Paris']);
+
+    expect($results->grade)->toBe('A')
+        ->and($results->pass)->toBeTrue();
+})->with([
+    'null' => [null],
+    'empty' => [''],
+]);
+
 it('captures the answer explanation whichever truthy form the toggle is stored as', function (mixed $enabled): void {
     $form = makeQuizForm(['q1' => [...radioQuizField(), 'answer_explanation_query' => $enabled, 'answer_explanation' => 'Because.']]);
 
