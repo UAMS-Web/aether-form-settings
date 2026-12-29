@@ -24,6 +24,7 @@ class LikertScale extends Fieldtype
 
     // A property default has no executable line for the coverage driver, so its mutants can never be covered.
     // The declared value is pinned by tests/Unit/Fieldtypes/DeclaredDefaultsTest.php through reflection instead.
+    // owner: @joshdaugherty, review: 2027-01-28
     // @pest-mutate-ignore: TrueToFalse
     /**
      * Indicates whether the fieldtype is selectable in form blueprints.
