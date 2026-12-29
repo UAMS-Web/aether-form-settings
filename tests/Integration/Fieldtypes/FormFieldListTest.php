@@ -13,7 +13,9 @@ use Statamic\Fields\FieldtypeRepository;
  */
 it("offers a fieldtype in a form's field list only when an editor builds a form from it", function (string $handle, bool $offered): void {
     $fieldtype = app(FieldtypeRepository::class)->find($handle);
-    assert($fieldtype instanceof Fieldtype);
+    if (! $fieldtype instanceof Fieldtype) {
+        throw new RuntimeException("No fieldtype is registered as {$handle}");
+    }
 
     expect($fieldtype->selectableInForms())->toBe($offered);
 })->with([
