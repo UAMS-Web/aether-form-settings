@@ -40,6 +40,7 @@ function confirmationSettingsEvery(): array
         'confirmation_redirect_message' => 'Redirecting',
         'confirmation_page' => 'page-id',
         'confirmation_replace_entry' => 'entry-id',
+        'confirmation_query_string' => 'foo=bar',
         'stray' => 'x',
     ];
 }
@@ -55,8 +56,9 @@ it('keeps only the settings the confirmation type uses', function (string $type,
         'confirmation_redirect_delay_query' => false,
         'confirmation_redirect_delay_time' => 5,
         'confirmation_redirect_message' => 'Redirecting',
+        'confirmation_query_string' => 'foo=bar',
     ]],
-    'entry' => ['entry', ['confirmation_page' => 'page-id']],
+    'entry' => ['entry', ['confirmation_page' => 'page-id', 'confirmation_query_string' => 'foo=bar']],
     'replace' => ['replace', ['confirmation_replace_entry' => 'entry-id']],
 ]);
 
@@ -75,6 +77,7 @@ it('drops an empty message and empty redirect, page and entry values', function 
         'confirmation_redirect_message' => '',
         'confirmation_page' => '',
         'confirmation_replace_entry' => '',
+        'confirmation_query_string' => '',
     ];
 
     foreach (['message', 'redirect', 'entry', 'replace'] as $type) {
