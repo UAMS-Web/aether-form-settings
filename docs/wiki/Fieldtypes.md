@@ -1,4 +1,4 @@
-The add-on registers two fieldtypes for a form's blueprint, and four that only its own settings screen uses. Statamic offers **Quiz Question** in a form's field list; it does not offer **Likert Scale** there unless the application allows it (see [Score a survey](Score-a-survey.md)). The two below stay registered whatever the switches say, so a stored form that uses them keeps rendering.
+The add-on registers two fieldtypes for a form's blueprint, and four that only its own settings screen uses. Statamic offers **Quiz Question** and **Likert Scale** in a form's field list (see [Score a quiz](Score-a-quiz.md) and [Score a survey](Score-a-survey.md)). The two below stay registered whatever the switches say, so a stored form that uses them keeps rendering.
 
 ## Quiz Question (`quiz`)
 

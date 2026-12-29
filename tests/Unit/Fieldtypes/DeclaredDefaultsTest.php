@@ -58,6 +58,7 @@ dataset('declared defaults', [
     ]],
     'LikertScale' => [LikertScale::class, [
         'categories' => [],
+        'selectableInForms' => true,
         'defaultable' => false,
         'component' => 'likert_scale',
     ]],
