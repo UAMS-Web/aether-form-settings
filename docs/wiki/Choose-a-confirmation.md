@@ -8,7 +8,7 @@ With the `confirmations` switch off (see [Configuration](Configuration.md)), non
 2. Under **Default Confirmation**, choose a **Confirmation Type** and fill in the fields it shows (see the table below). Save the form.
 3. To answer some submissions differently, add one or more **Additional Confirmations**. Each has a **Confirmation Name**, its own **Confirmation Settings** and **Conditional Logic**.
 
-For each submission the first additional confirmation whose conditions pass is used, in the order listed. When none passes, the default is used. A confirmation with no conditions always passes, so place it last. A form with no confirmation settings at all keeps Statamic's own response.
+For each submission the first additional confirmation whose conditions pass is used, in the order listed. When none passes, the default is used. A confirmation with no conditions always passes, so place it last. On a form with quiz questions the conditions can read the score, for a message per score range (see [Conditions on a quiz result](Conditional-logic.md#conditions-on-a-quiz-result)). A form with no confirmation settings at all keeps Statamic's own response.
 
 ## Confirmation types
 
