@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Statamic\Facades\Blueprint;
+use Statamic\Facades\Collection;
+use Statamic\Facades\Entry;
 use Statamic\Fields\BlueprintRepository;
 use Symfony\Component\Mailer\SentMessage;
 use Symfony\Component\Mime\Address;
@@ -220,4 +222,31 @@ it('replaces the submission id tag with the submission id', function (): void {
     );
 
     expect(mustBeString($email->getHtmlBody(), 'html'))->toMatch('/<p>Submission \d+(\.\d+)?<\/p>/');
+});
+
+it('sends a link to an entry with the full address of the site', function (): void {
+    /** @var Statamic\Entries\Collection $collection */
+    $collection = Collection::make('message_link_pages');
+    /** @var Statamic\Entries\Collection $collection */
+    $collection = $collection->routes('/pages/{slug}');
+    $collection->save();
+    /** @var Statamic\Entries\Entry $entry */
+    $entry = Entry::make();
+    /** @var Statamic\Entries\Entry $entry */
+    $entry = $entry->collection('message_link_pages');
+    /** @var Statamic\Entries\Entry $entry */
+    $entry = $entry->slug('visit');
+    $entry->save();
+
+    $link = ['type' => 'link', 'attrs' => ['href' => 'statamic://entry::'.mustBeString($entry->id(), 'entry id').'?a=1#map']];
+
+    $email = formEmailMessageBodySend(
+        mustBe(TestCase::class, $this, 'test case'),
+        ['message' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Visit', 'marks' => [$link]]]]]],
+        ['name' => 'Ada']
+    );
+
+    expect(mustBeString($email->getHtmlBody(), 'html'))->toContain('<a href="http://localhost/pages/visit?a=1#map"');
+
+    Collection::find('message_link_pages')?->delete();
 });

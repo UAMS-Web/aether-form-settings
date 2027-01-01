@@ -35,6 +35,10 @@ Addresses taken from the submission (a form field or routing) are kept only when
 
 For each notification, in order: an inactive one is skipped, then **Conditional Logic** is evaluated and a failing one is skipped, then recipients are resolved and one with no TO recipient is skipped. Notifications are decided independently, so one skipped notification never stops another.
 
+## Links in the message
+
+A link to a page or a file of the site is sent with the full address of the site, so it opens from an email program. Links to other sites, `mailto:` and `tel:` links, and links whose address is a merge tag are sent as written.
+
 ## Attached files
 
 A notification attaches uploaded files only when its own **Attachments** setting is on, and then only from the upload fields flagged to attach. The flag belongs to the field, so it applies to every notification of the form. On Statamic 6.43, open an **Assets** field in the form's blueprint and turn on **Attach to Email** (`attach_to_email`). Statamic 6.44 and later edit form fields on another screen, where the toggle is not shown: set `attach_to_email: true` on the **Assets** or **Form Upload** field in the form's own YAML file, under `fields`, or in its blueprint file when the form has not been saved since the upgrade. A field without it is left out of every notification. On Statamic 6.43 a **Files** field is attached as Statamic attaches it. On 6.45 a form's **Files** field becomes a **Form Upload** field and needs the flag too. A field the form imports from a fieldset cannot be flagged from the form's blueprint, and a field nested in a **Group** is never attached. With the `notifications` switch off, or a notification job of the host's own in `statamic.forms.send_email_job`, the toggle is not shown, and Statamic's own email attaches every upload field when **Attachments** is on.

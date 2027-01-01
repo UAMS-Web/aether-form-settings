@@ -10,6 +10,7 @@ use Statamic\Fields\Field;
 use Statamic\Fields\Value;
 use Statamic\Forms\Email;
 use Statamic\Forms\Submission;
+use Statamic\Sites\Site;
 use Statamic\Support\Arr;
 use UAMSWeb\Aether\Forms\Settings\Http\Middleware\DeclareAttachToEmailSetting;
 use UAMSWeb\Aether\Forms\Settings\Support\EmailMessageBody;
@@ -342,7 +343,9 @@ final class FormNotificationEmail extends Email
 
         // Render the message against the view data with every submitted value escaped, and
         // keep it and its plain-text form for buildView()
-        $this->messageHtml = EmailMessageBody::html($message, $this->messageContext($this->viewData));
+        /** @var Site $site */
+        $site = $this->getSite();
+        $this->messageHtml = EmailMessageBody::html($message, $this->messageContext($this->viewData), $site);
         $this->messageText = EmailMessageBody::text($this->messageHtml);
     }
 

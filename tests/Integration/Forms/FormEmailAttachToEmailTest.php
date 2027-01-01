@@ -14,10 +14,12 @@ use Statamic\Facades\Blueprint;
 use Statamic\Facades\Site;
 use Statamic\Fields\BlueprintRepository;
 use Statamic\Forms\Form;
+use Statamic\Sites\Site as StatamicSite;
 use Symfony\Component\Mailer\SentMessage;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Mime\Part\DataPart;
 use UAMSWeb\Aether\Forms\Settings\Mail\FormNotificationEmail;
+use UAMSWeb\Aether\Forms\Settings\Support\EmailMessageBody;
 
 /**
  * Proves the custom Assets fieldtype's per-field `attach_to_email` toggle is the single
@@ -56,7 +58,7 @@ $attachToEmailDir = '';
 
 beforeEach(function () use (&$attachToEmailDir): void {
     // A faked asset disk + container holding two uploaded files.
-    Storage::fake('attach_to_email_disk');
+    Storage::fake('attach_to_email_disk', ['url' => '/assets/attach']);
     $probeContainer = mustBe(StatamicAssetContainer::class, AssetContainer::make(ATTACH_TO_EMAIL_CONTAINER_HANDLE), 'probe container');
     $probeContainer->disk('attach_to_email_disk');
     $probeContainer->title('Attach');
@@ -116,7 +118,7 @@ function attachToEmailSendAndGetFilenames(array $config): array
     $submission = $form->makeSubmission();
     $submission->data(['flagged' => 'flagged.txt', 'unflagged' => 'unflagged.txt']);
 
-    /** @var Statamic\Sites\Site $site */
+    /** @var StatamicSite $site */
     $site = Site::default();
     Mail::mailer('array')->send(new FormNotificationEmail($submission, $config, $site));
 
@@ -170,4 +172,12 @@ it('attaches the same uploads when the row sends its message as the body', funct
     $message = mustBe(Email::class, $sent->getOriginalMessage(), 'message');
 
     expect(mustBeString($message->getHtmlBody(), 'html'))->toMatch('/<p>Upload: \S*unflagged\.txt<\/p>/');
+});
+
+it('writes a link to an asset in a message with the full address of the site', function (): void {
+    $site = new StatamicSite('probe', ['name' => 'Probe', 'url' => 'https://forms.example.test', 'locale' => 'en_US']);
+    $link = ['type' => 'link', 'attrs' => ['href' => 'statamic://asset::'.ATTACH_TO_EMAIL_CONTAINER_HANDLE.'::flagged.txt#page=3']];
+    $message = [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'File', 'marks' => [$link]]]]];
+
+    expect(EmailMessageBody::html($message, [], $site))->toContain('<a href="https://forms.example.test/assets/attach/flagged.txt#page=3"');
 });
