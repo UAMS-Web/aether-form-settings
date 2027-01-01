@@ -112,9 +112,9 @@ it('chooses a confirmation by a quiz result', function (mixed $logic, string $me
     'score and another answer' => [['if' => ['quiz_score' => '> 4', 'q1' => 'equals Never']], 'Default'],
 ]);
 
-it('reads an answered score of zero as a score', function (string $rhs): void {
-    expect(quizConfirmationMessage(['if' => ['quiz_score' => $rhs]], ['q1' => 'Never', 'q2' => 'Never']))->toBe('Result');
-})->with(['equals 0', '< 1', 'includes_any 0, 1']);
+it('reads an answered result of zero as a result', function (string $name, string $rhs): void {
+    expect(quizConfirmationMessage(['if' => [$name => $rhs]], ['q1' => 'Never', 'q2' => 'Never']))->toBe('Result');
+})->with(['quiz_score', 'quiz_percent'])->with(['equals 0', '< 1', 'includes_any 0, 1']);
 
 it('scores a partly answered form on the answers it has', function (): void {
     expect(quizConfirmationMessage(['if' => ['quiz_score' => 'equals 3']], ['q2' => 'Every day']))->toBe('Result');
@@ -161,16 +161,32 @@ it('reads the names as ordinary fields on a form with no quiz question', functio
         ->and(quizConfirmationMessage(['if' => ['quiz_score' => 'equals 7']], ['quiz_score' => '8'], fields: $fields))->toBe('Default');
 });
 
-it('compares a sum of decimal weights at its threshold', function (): void {
-    $question = static fn (float $weight): array => [
+/**
+ * A weighted question whose answer Yes is worth the given weight.
+ *
+ * @return array<string, mixed>
+ */
+function weightedYesQuestion(float $weight): array
+{
+    return [
         ...screenerQuestion(),
         'options' => [['label' => 'Yes', 'weighted_score' => $weight], ['label' => 'No', 'weighted_score' => 0]],
     ];
-    $fields = ['q1' => $question(0.7), 'q2' => $question(0.1)];
+}
+
+it('compares a sum of decimal weights at its threshold', function (): void {
+    $fields = ['q1' => weightedYesQuestion(0.7), 'q2' => weightedYesQuestion(0.1)];
 
     // PHP adds 0.7 and 0.1 to a little under 0.8
     expect(quizConfirmationMessage(['if' => ['quiz_score' => '>= 0.8']], ['q1' => 'Yes', 'q2' => 'Yes'], fields: $fields))->toBe('Result');
 });
+
+it('compares a score to six decimal places', function (float $weight, string $message): void {
+    expect(quizConfirmationMessage(['if' => ['quiz_score' => '> 0']], ['q1' => 'Yes'], fields: ['q1' => weightedYesQuestion($weight)]))->toBe($message);
+})->with([
+    'the sixth place counts' => [0.000001, 'Result'],
+    'the seventh is rounded away' => [0.0000004, 'Default'],
+]);
 
 it('names the fields of the one group it evaluates', function (mixed $logic, array $fields): void {
     expect((new ConditionalLogicEvaluator)->fields($logic))->toBe($fields);
