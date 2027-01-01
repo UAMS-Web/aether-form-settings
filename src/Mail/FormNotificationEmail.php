@@ -342,7 +342,7 @@ final class FormNotificationEmail extends Email
 
         // Render the message against the view data with every submitted value escaped, and
         // keep it and its plain-text form for buildView()
-        $this->messageHtml = EmailMessageBody::html($message, $this->messageContext($this->viewData));
+        $this->messageHtml = EmailMessageBody::html($message, $this->messageContext($this->viewData), $this->getSite());
         $this->messageText = EmailMessageBody::text($this->messageHtml);
     }
 

@@ -6,6 +6,7 @@ namespace UAMSWeb\Aether\Forms\Settings\Support;
 
 use Statamic\Facades\Antlers;
 use Statamic\Fieldtypes\Bard;
+use Statamic\Sites\Site;
 
 /**
  * Renders an email row's Bard `message` as the body of a form notification (UAMS-Web/uams-statamic-archive#3149).
@@ -39,11 +40,21 @@ final class EmailMessageBody
      * @param  mixed  $message  The row's stored `message`.
      * @param  array<array-key, mixed>  $context  The Antlers context, with every submitted value
      *                                            already escaped.
+     * @param  Site|null  $site  The site whose address is written in front of links that start at
+     *                           the site's root, for a body read outside the site; null leaves
+     *                           every link as stored.
      * @return string The rendered HTML body.
      */
-    public static function html(mixed $message, array $context): string
+    public static function html(mixed $message, array $context, ?Site $site = null): string
     {
-        return (string) Antlers::parse(self::toHtml($message), $context);
+        $html = self::toHtml($message);
+
+        // Complete the links before the merge tags resolve, so an address given by a tag stays as it is
+        if ($site instanceof Site) {
+            $html = self::withFullLinks($html, $site);
+        }
+
+        return (string) Antlers::parse($html, $context);
     }
 
     /**
@@ -103,6 +114,25 @@ final class EmailMessageBody
         // Lift an `all_fields` tag out of a paragraph that holds nothing else, since the table
         // it renders cannot sit inside a paragraph
         return self::replace('/<p>\s*(\{\{\s*all_fields\b.*?\}\})\s*<\/p>/s', '$1', $html);
+    }
+
+    /**
+     * Write the site's scheme and host in front of every link that starts at the site's root.
+     *
+     * An entry's or an asset's address already carries the path of a site that lives in a
+     * folder, so only the scheme, host and port are added. An address with a scheme
+     * (`https:`, `mailto:`, `tel:`), one that starts with `//`, an anchor and a merge tag do
+     * not start with a single slash and stay as they are.
+     *
+     * @param  string  $html  The message HTML, its merge tags intact.
+     * @param  Site  $site  The site the links belong to.
+     */
+    private static function withFullLinks(string $html, Site $site): string
+    {
+        // Keep the scheme, host and port of the site's address
+        $origin = self::replace('#^(https?://[^/?\#]+).*$#is', '$1', (string) $site->absoluteUrl());
+
+        return self::replace('#(<a\b[^>]*\shref=["\'])(?=/(?!/))#i', '${1}'.$origin, $html);
     }
 
     /**
