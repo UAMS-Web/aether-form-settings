@@ -130,7 +130,9 @@ final class EmailMessageBody
     private static function withFullLinks(string $html, Site $site): string
     {
         // Keep the scheme, host and port of the site's address
-        $origin = self::replace('#^(https?://[^/?\#]+).*$#is', '$1', (string) $site->absoluteUrl());
+        /** @var string $address */
+        $address = $site->absoluteUrl();
+        $origin = self::replace('#^(https?://[^/?\#]+).*$#is', '$1', $address);
 
         return self::replace('#(<a\b[^>]*\shref=["\'])(?=/(?!/))#i', '${1}'.$origin, $html);
     }

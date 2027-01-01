@@ -238,7 +238,7 @@ it('sends a link to an entry with the full address of the site', function (): vo
     $entry = $entry->slug('visit');
     $entry->save();
 
-    $link = ['type' => 'link', 'attrs' => ['href' => 'statamic://entry::'.$entry->id().'?a=1#map']];
+    $link = ['type' => 'link', 'attrs' => ['href' => 'statamic://entry::'.mustBeString($entry->id(), 'entry id').'?a=1#map']];
 
     $email = formEmailMessageBodySend(
         mustBe(TestCase::class, $this, 'test case'),
