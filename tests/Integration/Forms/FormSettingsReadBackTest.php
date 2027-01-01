@@ -73,7 +73,7 @@ function formSettingsReadBackSettings(): array
                         'confirmation_type' => 'message',
                         'confirmation_message' => "Thank you.\nWe will be in touch.",
                     ],
-                    'conditional_logic' => ['if' => ['department' => 'oncology'], 'always_save' => false],
+                    'conditional_logic' => ['if' => ['department' => 'oncology', 'quiz_score' => ['> 4', '< 10']], 'always_save' => false],
                 ],
             ],
         ],

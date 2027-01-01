@@ -112,6 +112,16 @@ describe('FormConditionalLogicFieldtype saving', () => {
         expect(lastUpdate(wrapper)).toEqual({ if: { department: 'equals Sales' }, always_save: false });
     });
 
+    it('keeps conditions on a quiz result, which is not one of the form fields', async () => {
+        const wrapper = mountLogic({ value: { if: { quiz_score: ['> 4', '< 10'] } } });
+
+        expect(conditionRows(wrapper)).toHaveLength(2);
+
+        await alwaysSaveSwitch(wrapper).setValue(true);
+
+        expect(lastUpdate(wrapper)).toEqual({ if: { quiz_score: ['> 4', '< 10'] }, always_save: true });
+    });
+
     it('saves under the any key when any condition may pass', async () => {
         const wrapper = mountLogic({ value: { if: { department: 'equals Billing' } } });
 

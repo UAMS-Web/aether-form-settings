@@ -139,6 +139,28 @@ final class ConditionalLogicEvaluator
     }
 
     /**
+     * The handles of the fields that {@see self::passes()} reads for a conditional-logic config.
+     *
+     * @param  mixed  $conditionalLogic  The stored `conditional_logic` value.
+     * @return list<string>
+     */
+    public function fields(mixed $conditionalLogic): array
+    {
+        if (! \is_array($conditionalLogic)) {
+            return [];
+        }
+
+        // Only the first recognized key is evaluated, so only its conditions read a field
+        foreach (array_keys(self::KEYS) as $key) {
+            if (\array_key_exists($key, $conditionalLogic)) {
+                return array_column($this->normalizeConditions($conditionalLogic[$key]), 'field');
+            }
+        }
+
+        return [];
+    }
+
+    /**
      * Whether a single `{field, operator, value}` rule matches the submitted values.
      *
      * Reuses the same operator + special-value semantics as {@see self::passes()}; used by

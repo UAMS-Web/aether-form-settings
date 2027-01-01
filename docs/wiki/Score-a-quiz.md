@@ -34,6 +34,8 @@ You scored {{ quiz:score }} ({{ quiz:percent }}%).
 {{ quiz }}
 ```
 
+To show a different message for each score range, add an additional confirmation per range with a condition on `quiz_score` (see [Conditions on a quiz result](Conditional-logic.md#conditions-on-a-quiz-result)).
+
 ## How a question scores
 
 - **Unweighted:** one point when every correct answer is selected and no incorrect answer is, otherwise none.
